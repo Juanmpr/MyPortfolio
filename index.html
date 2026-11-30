@@ -261,6 +261,15 @@ nav.main { display: flex; align-items: center; gap: 2px; padding: 4px; border: 1
   .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 36px 40px; }
   .hero-visual { order: -1; padding-block: 18px 8px; }
   .avatar-wrap { width: min(300px, 70vw); }
+  /* Pantallas medianas: las etiquetas van a los lados, fuera de la ilustración */
+  .f1, .f3 { left: auto; right: calc(100% + 20px); }
+  .f2, .f4 { right: auto; left: calc(100% + 20px); }
+  .f1 { top: 10%; } .f3 { bottom: 14%; } .f2 { top: 18%; } .f4 { bottom: 8%; }
+}
+@media (max-width: 860px) {
+  .f1 { left: 0; right: 0; margin-inline: auto; width: max-content; top: auto; bottom: -9%; }
+  .f2, .f3, .f4 { display: none; }
+  .hero-visual { padding-bottom: 30px; }
 }
 @media (max-width: 560px) {
   .avatar-wrap { width: min(230px, 62vw); }
