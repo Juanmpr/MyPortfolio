@@ -1,423 +1,625 @@
-<title>Juan Prieto</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juan Manuel Prieto · Systems Engineer · Automatización y Soporte de Aplicaciones</title>
+<meta name="description" content="Ingeniero de Sistemas en Bogotá. Automatización con Python y Power Platform, soporte global de aplicaciones (SAP, M365) y gestión técnica de proyectos TI.">
+<meta name="author" content="Juan Manuel Prieto">
+<meta name="theme-color" content="#f4f7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#040704" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://juanmpr.github.io/MyPortfolio/">
+<link rel="icon" href="avatar.jpg" type="image/jpeg">
+<link rel="apple-touch-icon" href="avatar.jpg">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Juan Manuel Prieto · Systems Engineer">
+<meta property="og:description" content="Automatización con Python y Power Platform, soporte global de aplicaciones y gestión técnica de proyectos TI.">
+<meta property="og:url" content="https://juanmpr.github.io/MyPortfolio/">
+<meta property="og:image" content="https://juanmpr.github.io/MyPortfolio/perfil-og.jpg">
+<meta property="og:locale" content="es_CO">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<script>
+  // Aplica tema e idioma guardados antes de pintar, para evitar parpadeos
+  (function () {
+    var h = document.documentElement;
+    h.classList.add('js');
+    // Seguro: si algo falla, la pantalla de carga se retira igualmente
+    setTimeout(function () { h.classList.add('ready'); }, 4000);
+    try {
+      var t = localStorage.getItem('jmp-theme'); document.documentElement.dataset.theme = (t === 'light') ? 'light' : 'dark';
+      var l = localStorage.getItem('jmp-lang'); if (l === 'en') { document.documentElement.dataset.lang = 'en'; document.documentElement.lang = 'en'; }
+    } catch (e) {}
+  })();
+</script>
+<link rel="preload" as="image" href="perfil.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Juan Manuel Prieto",
+  "jobTitle": "Systems Engineer",
+  "address": { "@type": "PostalAddress", "addressLocality": "Bogotá", "addressCountry": "CO" },
+  "url": "https://juanmpr.github.io/MyPortfolio/",
+  "image": "https://juanmpr.github.io/MyPortfolio/perfil-og.jpg",
+  "sameAs": ["https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/", "https://github.com/Juanmpr"],
+  "knowsAbout": ["Python", "Playwright", "Power Automate", "Power Apps", "Power BI", "SAP", "Microsoft 365", "ITIL 4"]
+}
+</script>
 <style>
-/* Layout: cabecera fija con menús; hero en dos columnas (texto + diagrama vivo del flujo de automatización); bandas a todo el ancho con contenido a 1120px */
 :root {
-  --bg: #f2f4f5;
+  --bg: #f4f7f1;
+  --bg-2: #ecf1e7;
   --surface: #ffffff;
-  --sunk: #e8ecee;
-  --fg: #111a1f;
-  --muted: #56646c;
-  --line: #d7dde0;
-  --accent: #0b6e66;
-  --accent-soft: #dcefec;
-  --amber: #b86e00;
-  --amber-soft: #fbeed8;
-  --shadow: 0 1px 2px rgba(17, 26, 31, .06), 0 8px 24px rgba(17, 26, 31, .06);
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sunk: #edf2e8;
+  --fg: #0a0f09;
+  --fg-2: #253022;
+  --muted: #5a6656;
+  --line: #dee5d8;
+  --line-2: #ccd6c4;
+  --accent: #2b8a10;
+  --accent-2: #62b81a;
+  --accent-soft: #e5f5d8;
+  --amber: #a86d00;
+  --amber-soft: #fbf1d8;
+  --glow: rgba(98, 184, 26, .18);
+  --neon: rgba(98, 184, 26, .35);
+  --shadow-sm: 0 1px 2px rgba(10, 15, 9, .05);
+  --shadow: 0 1px 2px rgba(10, 15, 9, .04), 0 12px 32px -8px rgba(10, 15, 9, .10);
+  --display: "Inter Tight", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --radius: 16px;
+  color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b1113; --surface: #121b1e; --sunk: #0f171a; --fg: #e3ebed; --muted: #93a3aa; --line: #223035;
-    --accent: #45c2b1; --accent-soft: #12302d; --amber: #f0b24a; --amber-soft: #33270f;
-    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+    --bg: #040704; --bg-2: #080c07; --surface: #0c120b; --sunk: #080d07; --fg: #ecf5e7; --fg-2: #c6d4c0; --muted: #8a9a85; --line: #182216; --line-2: #263423;
+    --accent: #7cf03d; --accent-2: #d2f53c; --accent-soft: #14280c; --amber: #f2c14c; --amber-soft: #2c2610; --glow: rgba(124, 240, 61, .14); --neon: rgba(124, 240, 61, .55);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -12px rgba(0,0,0,.6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0b1113; --surface: #121b1e; --sunk: #0f171a; --fg: #e3ebed; --muted: #93a3aa; --line: #223035;
-  --accent: #45c2b1; --accent-soft: #12302d; --amber: #f0b24a; --amber-soft: #33270f;
-  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+  --bg: #040704; --bg-2: #080c07; --surface: #0c120b; --sunk: #080d07; --fg: #ecf5e7; --fg-2: #c6d4c0; --muted: #8a9a85; --line: #182216; --line-2: #263423;
+  --accent: #7cf03d; --accent-2: #d2f53c; --accent-soft: #14280c; --amber: #f2c14c; --amber-soft: #2c2610; --glow: rgba(124, 240, 61, .14); --neon: rgba(124, 240, 61, .55);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4); --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -12px rgba(0,0,0,.6);
   color-scheme: dark;
 }
 html:not([data-lang="en"]) .en, html[data-lang="en"] .es { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--bg); }
-.in { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.05; }
-h3 { font-size: 1.15rem; font-weight: 700; font-stretch: 104%; line-height: 1.25; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+img, svg { max-width: 100%; }
+.in { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; color: var(--fg); }
+h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
 p { margin: 0; }
 a { color: var(--accent); }
 button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--bg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-.eyebrow { font-family: var(--mono); font-size: .76rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 10px; }
-.eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--fg); color: var(--bg); padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: top .2s; }
+.skip:focus { top: 12px; }
+.eyebrow { font-family: var(--mono); font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: currentColor; }
 .muted { color: var(--muted); }
+.ic { width: 16px; height: 16px; flex: none; }
 
-/* Progress + header */
-.progress { position: fixed; top: env(safe-area-inset-top, 0px); left: 0; height: 2px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; }
-header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s; }
+/* ───── Header ───── */
+.progress { position: fixed; top: 0; left: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: 0 50%; transform: scaleX(0); z-index: 70; }
+header.site { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
 header.site.scrolled { border-bottom-color: var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); min-width: 0; }
-.mono-badge { width: 38px; height: 38px; border-radius: 10px; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-stretch: 120%; font-size: .9rem; letter-spacing: .02em; flex: none; transition: transform .4s var(--ease); }
-.brand:hover .mono-badge { transform: rotate(-6deg) scale(1.05); }
-img.avatar { object-fit: cover; padding: 0; border: 1px solid var(--line); }
-.idrow { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-.idrow .stack { display: grid; gap: 10px; min-width: 0; }
-.portrait { width: 116px; aspect-ratio: 4 / 5; max-width: 100%; border-radius: 18px; overflow: hidden; flex: none; box-shadow: var(--shadow); background: var(--sunk); animation: portraitIn 1.1s var(--ease) both; }
-.portrait img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
-.portrait:hover img { transform: scale(1.06); }
-@keyframes portraitIn { from { clip-path: inset(100% 0 0 0 round 18px); } to { clip-path: inset(0 0 0 0 round 18px); } }
-.langs-mini { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
-.brand-text { display: grid; line-height: 1.15; min-width: 0; }
-.brand-text strong { font-family: var(--display); font-stretch: 108%; font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.brand-text span { font-size: .76rem; color: var(--muted); }
-nav.main { display: flex; align-items: center; gap: 4px; }
-.navlink, .dd-btn { background: none; border: 0; padding: 8px 12px; border-radius: 8px; color: var(--fg); text-decoration: none; font-weight: 500; font-size: .93rem; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .2s; }
-.navlink:hover, .dd-btn:hover, .dd.open > .dd-btn { background: var(--sunk); }
-.navlink.active { color: var(--accent); }
-.chev { width: 10px; height: 10px; transition: transform .3s var(--ease); }
-.dd.open .chev { transform: rotate(180deg); }
-.dd { position: relative; }
-.menu { position: absolute; top: calc(100% + 8px); left: 0; min-width: 250px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 6px; display: grid; opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top left; transition: opacity .2s, transform .25s var(--ease), visibility 0s .25s; }
-.menu.right { left: auto; right: 0; transform-origin: top right; min-width: 170px; }
-.dd.open > .menu { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .25s var(--ease); }
-.menu a, .menu button { display: grid; gap: 1px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: var(--fg); background: none; border: 0; text-align: left; cursor: pointer; }
-.menu a:hover, .menu button:hover, .menu button[aria-checked="true"] { background: var(--sunk); }
-.menu small { color: var(--muted); font-size: .8rem; }
-.menu button[aria-checked="true"]::after { content: "✓"; position: absolute; right: 18px; color: var(--accent); }
-.menu button { position: relative; grid-auto-flow: column; justify-content: start; gap: 10px; }
-.cta { background: var(--fg); color: var(--bg); border-radius: 999px; padding: 9px 18px; font-weight: 600; font-size: .9rem; text-decoration: none; transition: transform .2s var(--ease), background .2s; white-space: nowrap; }
-.cta:hover { transform: translateY(-1px); background: var(--accent); }
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--fg); min-width: 0; }
+.brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line-2); flex: none; }
+.brand-text { display: grid; line-height: 1.2; min-width: 0; }
+.brand-text strong { font-family: var(--display); font-weight: 700; font-size: .96rem; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand-text span { font-size: .74rem; color: var(--muted); }
+nav.main { display: flex; align-items: center; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); }
+.navlink { padding: 7px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .88rem; transition: color .2s, background .2s; white-space: nowrap; }
+.navlink:hover { color: var(--fg); }
+.navlink.active { color: var(--fg); background: var(--sunk); }
+.tools { display: flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.seg button { border: 0; background: none; padding: 4px 10px; border-radius: 999px; font: 500 .74rem var(--mono); color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.icon-btn { width: 36px; height: 36px; display: inline-grid; place-items: center; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; transition: border-color .2s, transform .3s var(--ease); }
+.icon-btn:hover { border-color: var(--line-2); }
+.icon-btn svg { width: 16px; height: 16px; }
+.theme-btn .moon { display: none; }
+:root[data-theme="dark"] .theme-btn .sun { display: none; }
+:root[data-theme="dark"] .theme-btn .moon { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-btn .sun { display: none; } :root:not([data-theme="light"]) .theme-btn .moon { display: block; } }
+.cta { display: inline-flex; align-items: center; gap: 8px; background: var(--fg); color: var(--bg); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .86rem; text-decoration: none; transition: background .2s, transform .2s var(--ease); white-space: nowrap; }
+.cta:hover { background: var(--accent); transform: translateY(-1px); }
 .burger { display: none; }
 .mobile-menu { display: none; }
-@media (max-width: 900px) {
-  nav.main .dd.nav-dd, nav.main .navlink, nav.main .cta { display: none; }
-  .burger { display: inline-flex; }
+@media (max-width: 980px) {
+  nav.main, .tools .cta { display: none; }
+  .burger { display: inline-grid; }
   .mobile-menu { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s var(--ease); border-top: 1px solid transparent; }
   .mobile-menu.open { grid-template-rows: 1fr; border-top-color: var(--line); }
   .mobile-menu > div { overflow: hidden; }
-  .mobile-menu nav { display: grid; padding-block: 8px 16px; }
-  .mobile-menu a { padding: 12px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); font-family: var(--display); font-weight: 700; font-stretch: 108%; font-size: 1.1rem; }
+  .mobile-menu nav { display: grid; padding-block: 8px 18px; }
+  .mobile-menu a { padding: 13px 2px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--fg); font-family: var(--display); font-weight: 600; font-size: 1.1rem; display: flex; justify-content: space-between; }
   .mobile-menu a:last-child { border-bottom: 0; color: var(--accent); }
 }
-.burger-lines { width: 18px; height: 12px; position: relative; }
-.burger-lines i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease), opacity .2s; }
+@media (max-width: 420px) { .brand-text span { display: none; } }
+.burger-lines { width: 16px; height: 12px; position: relative; }
+.burger-lines i { position: absolute; left: 0; right: 0; height: 1.6px; background: currentColor; border-radius: 2px; transition: transform .3s var(--ease), opacity .2s; }
 .burger-lines i:nth-child(1) { top: 0; } .burger-lines i:nth-child(2) { top: 5px; } .burger-lines i:nth-child(3) { top: 10px; }
 .burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
 .burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-/* Hero */
-.hero { padding-block: 56px 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
-.hero-copy { display: grid; gap: 22px; min-width: 0; }
-.status { display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 6px 14px 6px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .85rem; font-weight: 500; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: ping 2.2s var(--ease) infinite; }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); } 70%, 100% { box-shadow: 0 0 0 8px transparent; } }
-.name { font-size: clamp(2.6rem, 7.4vw, 5.4rem); font-weight: 800; font-stretch: 118%; line-height: .95; letter-spacing: -.035em; }
-.name .line { display: block; overflow: hidden; padding-bottom: .06em; }
+/* ───── Hero ───── */
+.hero-wrap { position: relative; isolation: isolate; overflow-x: clip; }
+.hero-wrap::before { content: ""; position: absolute; inset: -64px 0 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px; opacity: .55;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%); }
+.hero-wrap::after { content: ""; position: absolute; z-index: -1; pointer-events: none; width: 720px; height: 520px; right: -120px; top: -120px; background: radial-gradient(closest-side, var(--glow), transparent); filter: blur(10px); }
+.hero { padding-block: 72px 56px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 56px; align-items: center; }
+.hero-copy { display: grid; gap: 24px; min-width: 0; }
+.status { display: inline-flex; align-items: center; gap: 10px; width: fit-content; padding: 6px 14px 6px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: .84rem; font-weight: 500; color: var(--fg-2); box-shadow: var(--shadow-sm); }
+.status .portrait-mini { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex: none; animation: ping 2.2s var(--ease) infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, .5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); } }
+.name { font-size: clamp(2.7rem, 7vw, 5.2rem); font-weight: 800; line-height: .98; letter-spacing: -.045em; }
+.name .line { display: block; overflow: hidden; padding-bottom: .08em; }
 .name .line > span { display: block; animation: lineUp 1s var(--ease) both; }
-.name .line:nth-child(2) > span { animation-delay: .12s; color: var(--accent); }
+.name .line:nth-child(2) > span { animation-delay: .1s; background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
-.role { font-family: var(--mono); font-size: .92rem; color: var(--muted); }
+.role { font-family: var(--mono); font-size: .86rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .role b { color: var(--fg); font-weight: 500; }
-.lead { font-size: 1.15rem; max-width: 56ch; color: var(--muted); }
+.role i { font-style: normal; color: var(--line-2); }
+.lead { font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.6; max-width: 54ch; color: var(--muted); }
 .lead strong { color: var(--fg); font-weight: 600; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .95rem; border: 1px solid var(--line); color: var(--fg); background: var(--surface); transition: transform .2s var(--ease), border-color .2s, background .2s; cursor: pointer; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: .93rem; border: 1px solid var(--line-2); color: var(--fg); background: var(--surface); transition: transform .2s var(--ease), border-color .2s, background .2s, box-shadow .2s; cursor: pointer; }
 .btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
-.btn:hover { transform: translateY(-2px); border-color: var(--fg); }
-.btn:hover svg { transform: translateX(3px); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-.btn.primary:hover { background: var(--fg); border-color: var(--fg); }
-.fade { animation: fadeUp .9s var(--ease) both; animation-delay: calc(.25s + var(--d, 0) * 90ms); }
+.btn:hover { transform: translateY(-2px); border-color: var(--fg); box-shadow: var(--shadow); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); box-shadow: 0 6px 24px -8px var(--neon); }
+.btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); color: #040704; box-shadow: 0 0 0 1px var(--accent), 0 10px 30px -6px var(--neon); }
+.btn.primary:hover svg { transform: translateX(3px); }
+.btn.ghost { border-color: transparent; background: transparent; padding-inline: 12px; }
+.btn.ghost:hover { border-color: var(--line-2); background: var(--surface); }
+.fade { animation: fadeUp .9s var(--ease) both; animation-delay: calc(.2s + var(--d, 0) * 80ms); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-/* Pipeline figure */
-.figure { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 18px; display: grid; gap: 12px; min-width: 0; }
-.fig-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.fig-head .live { font-family: var(--mono); font-size: .72rem; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+/* Typewriter + trust row */
+.typed { font-family: var(--mono); font-size: clamp(.92rem, 1.5vw, 1.05rem); color: var(--muted); min-height: 1.6em; }
+.typer { color: var(--fg); font-weight: 500; }
+.caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 3px; vertical-align: -3px; background: var(--accent); animation: blink 1s steps(2, start) infinite; }
+@keyframes blink { to { visibility: hidden; } }
+.trust { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding-top: 6px; }
+.trust small { font-family: var(--mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.trust b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: -.01em; color: var(--fg-2); opacity: .85; }
+.trust i { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+.icon-only { width: 46px; height: 46px; padding: 0; justify-content: center; }
+.btn.primary { position: relative; overflow: hidden; }
+.btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s var(--ease); }
+.btn.primary:hover::after { transform: translateX(120%); }
+
+/* Hero visual: retrato circular con anillo animado y tarjetas flotantes */
+.hero-visual { position: relative; display: grid; place-items: center; min-width: 0; perspective: 900px; }
+.avatar-wrap { position: relative; width: min(390px, 78%); aspect-ratio: 1; transform-style: preserve-3d; transition: transform .5s var(--ease); animation: popIn 1.1s var(--ease) both; animation-delay: .15s; }
+@keyframes popIn { from { opacity: 0; scale: .85; translate: 0 20px; } to { opacity: 1; scale: 1; translate: 0 0; } }
+.avatar-wrap::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent 70%); filter: blur(6px); z-index: -1; }
+.orbit { position: absolute; inset: -7%; border-radius: 50%; border: 1px dashed var(--line-2); animation: spin 40s linear infinite; }
+.orbit::after { content: ""; position: absolute; top: 14%; left: 14%; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 0 18px var(--accent); }
+.ring { position: absolute; inset: 0; border-radius: 50%; padding: 5px; background: conic-gradient(from 0deg, var(--accent), var(--accent-2), transparent 35%, transparent 60%, var(--accent) 100%); animation: spin 6s linear infinite; -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.photo { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #040704; box-shadow: 0 0 0 1px var(--line-2), 0 0 50px -6px var(--neon), 0 30px 60px -20px rgba(0, 0, 0, .5); animation: neon 3.2s ease-in-out infinite; }
+.photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.035); display: block; transition: transform 1s var(--ease); }
+.avatar-wrap:hover .photo img { transform: scale(1.08); }
+@keyframes neon { 0%, 100% { box-shadow: 0 0 0 1px var(--line-2), 0 0 40px -10px var(--neon), 0 30px 60px -20px rgba(0, 0, 0, .5); } 50% { box-shadow: 0 0 0 1px var(--line-2), 0 0 70px -4px var(--neon), 0 30px 60px -20px rgba(0, 0, 0, .5); } }
+.float { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 86%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); box-shadow: var(--shadow); white-space: nowrap; font-size: .8rem; color: var(--fg-2); animation: bob 5s ease-in-out infinite; transform: translateZ(40px); }
+.float b { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; color: var(--fg); }
+.float .fi { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); flex: none; }
+.float .fi svg { width: 16px; height: 16px; }
+.float small { display: block; font-size: .72rem; color: var(--muted); line-height: 1.2; }
+.f1 { left: -26%; top: 2%; }
+.f2 { right: -26%; top: 10%; }
+.f3 { left: -24%; bottom: 14%; }
+.f4 { right: -18%; bottom: 4%; }
+@keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+.float { opacity: 0; animation: floatIn .8s var(--ease) both, bob 5s ease-in-out infinite; animation-delay: calc(.7s + var(--k, 0) * .15s), calc(var(--k, 0) * -1.3s); }
+@keyframes floatIn { from { opacity: 0; scale: .8; } to { opacity: 1; scale: 1; } }
+
+.figure { position: relative; background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; max-width: 520px; }
+.fig-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.fig-head .eyebrow { font-size: .64rem; letter-spacing: .1em; white-space: nowrap; }
+.fig-head .live { white-space: nowrap; }
+.fig-head .live { font-family: var(--mono); font-size: .68rem; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
 .figure > svg { width: 100%; height: auto; display: block; }
-.node rect { fill: var(--sunk); stroke: var(--line); }
+.node rect { fill: var(--sunk); stroke: var(--line-2); }
 .node.core rect { fill: var(--accent-soft); stroke: var(--accent); }
 .node.out rect { fill: var(--amber-soft); stroke: var(--amber); }
 .node text { fill: var(--fg); font-family: var(--mono); font-size: 11px; }
 .node text.sub { fill: var(--muted); font-size: 9px; }
-.wire { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.wire { fill: none; stroke: var(--line-2); stroke-width: 1.5; }
 .wire.flow { stroke: var(--accent); stroke-dasharray: 4 6; animation: dash 1.4s linear infinite; opacity: .55; }
 @keyframes dash { to { stroke-dashoffset: -20; } }
 .packet { fill: var(--accent); }
 .packet.out { fill: var(--amber); }
-.fig-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.fig-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); }
 .fig-foot div { display: grid; min-width: 0; }
-.fig-foot b { font-family: var(--display); font-stretch: 112%; font-size: clamp(1.1rem, 3.6vw, 1.4rem); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
-.fig-foot .old b { color: var(--muted); }
+.fig-foot b { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.2; }
+.fig-foot .old b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
 .fig-foot .new { text-align: right; }
 .fig-foot .new b { color: var(--accent); }
-.fig-foot small { font-size: .75rem; color: var(--muted); }
-.arrow-long { width: 48px; height: 12px; flex: none; color: var(--muted); }
-
-/* KPI band */
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.kpi { padding: 26px 20px; display: grid; gap: 4px; border-left: 1px solid var(--line); }
-.kpi:first-child { border-left: 0; padding-left: 0; }
-.kpi b { font-family: var(--display); font-weight: 800; font-stretch: 115%; font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
-.kpi span { color: var(--muted); font-size: .9rem; }
-@media (max-width: 760px) {
-  .kpis { grid-template-columns: 1fr 1fr; }
-  .kpi { padding: 20px 14px; }
-  .kpi:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .kpi:nth-child(n+3) { border-top: 1px solid var(--line); }
+.fig-foot small { font-size: .72rem; color: var(--muted); }
+.arrow-long { width: 44px; height: 12px; flex: none; color: var(--muted); }
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; gap: 28px; padding-block: 36px 40px; }
+  .hero-visual { order: -1; padding-block: 18px 8px; }
+  .avatar-wrap { width: min(300px, 70vw); }
+}
+@media (max-width: 560px) {
+  .avatar-wrap { width: min(230px, 62vw); }
+  .float { padding: 7px 10px; font-size: .7rem; gap: 8px; }
+  .float b { font-size: .95rem; }
+  .float .fi { width: 24px; height: 24px; }
+  .f1 { left: 0; right: 0; margin-inline: auto; width: max-content; top: auto; bottom: -9%; } .f2 { display: none; }
+  .hero-visual { padding-bottom: 30px; }
+  .f3, .f4 { display: none; }
 }
 
-/* Clocks */
-.zones { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-block: 18px; }
-.zones .label { font-family: var(--mono); font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.zone { display: inline-flex; align-items: baseline; gap: 8px; }
-.zone time { font-family: var(--mono); font-weight: 500; font-variant-numeric: tabular-nums; }
-.zone span { color: var(--muted); font-size: .85rem; }
+/* ───── Pantalla de carga ───── */
+.loader { display: none; }
+.js .loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: var(--bg); clip-path: inset(0 0 0 0); transition: clip-path .9s cubic-bezier(.76, 0, .24, 1) .15s; }
+.js.ready .loader { clip-path: inset(0 0 100% 0); pointer-events: none; }
+.js:not(.ready) body { overflow: hidden; }
+.ld-inner { display: grid; justify-items: center; gap: 18px; transition: opacity .35s, transform .5s var(--ease); }
+.js.ready .ld-inner { opacity: 0; transform: translateY(-20px); }
+.ld-logo { position: relative; width: 92px; height: 92px; }
+.ld-logo img { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); border-radius: 50%; object-fit: cover; animation: ldPop .7s var(--ease) both; }
+.ld-logo .ring { padding: 3px; animation-duration: 1.2s; }
+@keyframes ldPop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+.ld-name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em; overflow: hidden; }
+.ld-name span { display: block; animation: lineUp .8s var(--ease) .15s both; }
+.ld-role { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: -10px; animation: fadeUp .8s var(--ease) .3s both; }
+.ld-bar { width: 180px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.ld-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; animation: ldFill 1.5s cubic-bezier(.65, 0, .35, 1) both; }
+@keyframes ldFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ld-pct { font-family: var(--mono); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: -8px; }
+/* Las animaciones de entrada del hero esperan a que termine la carga */
+.js:not(.ready) .hero, .js:not(.ready) .hero * { animation-play-state: paused !important; }
 
-/* Sections */
-section.block { padding-block: 96px 0; }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; margin-bottom: 40px; }
+/* ───── Efectos compartidos ───── */
+.spot { position: relative; }
+.spot::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 1; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 45%); opacity: 0; transition: opacity .35s; }
+.spot:hover::before { opacity: 1; }
+.to-top { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 40; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--bg); text-decoration: none; box-shadow: var(--shadow); opacity: 0; translate: 0 16px; pointer-events: none; transition: opacity .3s, translate .4s var(--ease), background .2s; }
+.to-top.show { opacity: 1; translate: 0 0; pointer-events: auto; }
+.to-top:hover { background: var(--accent); }
+.to-top svg { width: 18px; height: 18px; }
+.eyebrow::before { transition: width .6s var(--ease); }
+.reveal.in-view .eyebrow::before, .in-view > div > .eyebrow::before { width: 18px; }
+
+/* ───── KPIs ───── */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { padding: 22px 22px 20px; display: grid; gap: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); position: relative; overflow: hidden; }
+.kpi::after { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); opacity: .8; }
+.kpi b { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 3.6vw, 2.6rem); letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.kpi span { color: var(--muted); font-size: .88rem; line-height: 1.4; }
+@media (max-width: 760px) { .kpis { grid-template-columns: 1fr 1fr; gap: 10px; } .kpi { padding: 18px 16px; } .kpi::after { left: 16px; right: 16px; } }
+
+/* ───── Stack marquee ───── */
+.stack { margin-top: 40px; display: grid; gap: 14px; }
+.stack .label { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee-track { display: flex; gap: 10px; width: max-content; animation: marquee 42s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { font-family: var(--mono); font-size: .84rem; color: var(--fg-2); padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); white-space: nowrap; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 5px)); } }
+
+/* ───── Sections ───── */
+section.block { padding-block: 112px 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px 56px; align-items: end; margin-bottom: 40px; }
 .sec-head > div { display: grid; gap: 14px; }
-.sec-head p { color: var(--muted); max-width: 52ch; justify-self: end; }
-@media (max-width: 760px) { .sec-head { grid-template-columns: 1fr; } .sec-head p { justify-self: start; } }
+.sec-head p { color: var(--muted); max-width: 48ch; justify-self: end; }
+@media (max-width: 760px) { section.block { padding-block: 80px 0; } .sec-head { grid-template-columns: 1fr; } .sec-head p { justify-self: start; } }
 
-/* Tabs */
-.tabs { display: grid; grid-template-columns: 280px 1fr; gap: 32px; }
-.tablist { display: grid; gap: 6px; align-content: start; }
-.tab { text-align: left; background: none; border: 1px solid transparent; border-radius: 12px; padding: 16px 18px; cursor: pointer; display: grid; gap: 2px; transition: background .25s, border-color .25s; position: relative; }
-.tab strong { font-family: var(--display); font-stretch: 106%; font-size: 1.05rem; }
-.tab small { color: var(--muted); font-size: .82rem; }
-.tab:hover { background: var(--sunk); }
-.tab[aria-selected="true"] { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
-.tab[aria-selected="true"]::before { content: ""; position: absolute; left: -1px; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--accent); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 32px; display: grid; gap: 22px; min-width: 0; }
+/* ───── Tabs ───── */
+.tabs { display: grid; grid-template-columns: 300px 1fr; gap: 24px; }
+.tablist { display: grid; gap: 8px; align-content: start; }
+.tab { text-align: left; background: transparent; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; align-items: center; transition: background .25s, border-color .25s, box-shadow .25s; }
+.tab .num { grid-row: span 2; font-family: var(--mono); font-size: .74rem; color: var(--muted); width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; border: 1px solid var(--line); transition: all .25s; }
+.tab strong { font-family: var(--display); font-weight: 600; font-size: 1rem; }
+.tab small { color: var(--muted); font-size: .8rem; }
+.tab:hover { background: var(--surface); }
+.tab[aria-selected="true"] { background: var(--surface); border-color: var(--line-2); box-shadow: var(--shadow); }
+.tab[aria-selected="true"] .num { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 24px; min-width: 0; box-shadow: var(--shadow-sm); }
 .panel[hidden] { display: none; }
 .panel.enter { animation: panelIn .5s var(--ease); }
-@keyframes panelIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 .panel-top { display: flex; gap: 20px; align-items: flex-start; }
-.panel-top svg { width: 56px; height: 56px; flex: none; }
+.panel-top svg { width: 52px; height: 52px; flex: none; }
 .panel-top div { display: grid; gap: 8px; }
+.panel-top h3 { font-size: 1.35rem; }
 .panel p { color: var(--muted); max-width: 62ch; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { font-family: var(--mono); font-size: .8rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); transition: border-color .2s, color .2s, transform .2s var(--ease); }
-.chip:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-.applied { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
-.applied li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; }
-.applied li::before { content: "→"; color: var(--accent); font-family: var(--mono); }
+.chip { font-family: var(--mono); font-size: .78rem; padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--fg-2); transition: border-color .2s, color .2s; }
+.chip:hover { border-color: var(--accent); color: var(--accent); }
+.applied { list-style: none; margin: 0; padding: 20px 0 0; display: grid; gap: 10px; border-top: 1px solid var(--line); }
+.applied li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; color: var(--fg-2); }
+.applied li::before { content: ""; width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%2362b81a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat; }
 @media (max-width: 860px) {
-  .tabs { grid-template-columns: 1fr; gap: 16px; }
-  .tablist { grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; padding-bottom: 4px; }
-  .tab[aria-selected="true"]::before { left: 14px; right: 14px; top: auto; bottom: -1px; width: auto; height: 3px; }
+  .tabs { grid-template-columns: 1fr; gap: 14px; }
+  .tablist { grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
   .panel { padding: 22px; }
+  .panel-top { flex-direction: column; gap: 14px; }
 }
 
-/* Cases */
+/* ───── Cases ───── */
 .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.case { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
-.case:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-.case-art { height: 196px; background: var(--sunk); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
-.case-art svg { position: absolute; top: 46px; left: 0; width: 100%; height: calc(100% - 52px); }
-.case-art .tag { position: absolute; left: 16px; top: 14px; font-family: var(--mono); font-size: .72rem; background: var(--surface); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; color: var(--muted); }
-.case-body { padding: 22px 24px 8px; display: grid; gap: 12px; align-content: start; }
+.case { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s, border-color .35s; }
+.case:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.case-art { height: 190px; background: radial-gradient(120% 90% at 100% 0%, var(--accent-soft), transparent 60%), var(--sunk); border-bottom: 1px solid var(--line); position: relative; overflow: hidden; }
+.case-art svg { position: absolute; top: 44px; left: 0; width: 100%; height: calc(100% - 50px); }
+.case-art .tag { position: absolute; left: 16px; top: 14px; font-family: var(--mono); font-size: .7rem; background: var(--surface); border: 1px solid var(--line); padding: 3px 10px; border-radius: 999px; color: var(--muted); }
+.case-body { padding: 24px 24px 8px; display: grid; gap: 12px; align-content: start; }
+.case-body h3 { font-size: 1.22rem; }
 .case-body p { color: var(--muted); }
-.case-metrics { display: flex; flex-wrap: wrap; gap: 6px 26px; padding-top: 6px; }
-.case-metrics div { display: grid; }
-.case-metrics b { font-family: var(--display); font-stretch: 110%; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
-.case-metrics span { font-size: .78rem; color: var(--muted); }
-.more { border-top: 1px solid var(--line); margin-top: 14px; }
-.more-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: none; border: 0; cursor: pointer; font-weight: 600; font-size: .9rem; color: var(--accent); }
+.case-metrics { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+.case-metrics div { display: grid; padding: 10px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.case-metrics b { font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.case-metrics span { font-size: .74rem; color: var(--muted); }
+.more { border-top: 1px solid var(--line); margin-top: 16px; }
+.more-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: none; border: 0; cursor: pointer; font-weight: 600; font-size: .88rem; color: var(--fg); transition: color .2s, background .2s; }
+.more-btn:hover { color: var(--accent); background: var(--bg); }
+.chev { width: 10px; height: 10px; transition: transform .3s var(--ease); }
 .more-btn .chev { width: 12px; height: 12px; }
 .more-btn[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
 .collapse.open { grid-template-rows: 1fr; }
 .collapse > div { overflow: hidden; }
 .detail { padding: 0 24px 22px; display: grid; gap: 10px; }
-.detail dl { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 8px 14px; }
-.detail dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-.detail dd { margin: 0; min-width: 0; }
-@media (max-width: 760px) { .cases { grid-template-columns: 1fr; } .detail dl { grid-template-columns: 1fr; gap: 2px; } .detail dd { margin-bottom: 8px; } }
+.detail dl { margin: 0; display: grid; grid-template-columns: 96px 1fr; gap: 10px 16px; }
+.detail dt { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); padding-top: 4px; }
+.detail dd { margin: 0; min-width: 0; color: var(--fg-2); }
+@media (max-width: 760px) { .cases { grid-template-columns: 1fr; } .detail dl { grid-template-columns: 1fr; gap: 2px; } .detail dd { margin-bottom: 10px; } }
 
-/* Timeline */
-.timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 14px; }
-.timeline::before { content: ""; position: absolute; left: 11px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+/* ───── Dashboards ───── */
+.dashes { display: grid; gap: 24px; }
+.dash { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; transition: border-color .35s, box-shadow .35s; }
+.dash:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: var(--shadow); }
+.dash:nth-child(even) .dash-media { order: 2; border-right: 0; border-left: 1px solid var(--line); }
+.dash-media { padding: 16px; background: radial-gradient(120% 80% at 0% 0%, var(--accent-soft), transparent 55%), var(--sunk); border-right: 1px solid var(--line); display: grid; gap: 12px; align-content: start; min-width: 0; }
+.shot { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line-2); background: #0b1114; box-shadow: var(--shadow); color: #fff; text-decoration: none; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .7s var(--ease), opacity .25s; }
+.shot img.swap { opacity: .2; }
+.shot:hover img, .shot:focus-visible img { transform: scale(1.035); }
+.shot .overlay { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 14px; background: linear-gradient(180deg, transparent 45%, rgba(4, 8, 10, .78)); opacity: 0; transition: opacity .3s; }
+.shot:hover .overlay, .shot:focus-visible .overlay { opacity: 1; }
+.shot .cap { font: 500 .78rem var(--mono); letter-spacing: .02em; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.shot .gh { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; background: #fff; color: #040704; font-weight: 600; font-size: .82rem; white-space: nowrap; transform: translateY(6px); transition: transform .35s var(--ease); }
+.shot:hover .gh, .shot:focus-visible .gh { transform: none; }
+.shot .gh svg { width: 15px; height: 15px; }
+@media (hover: none) { .shot .overlay { opacity: 1; background: linear-gradient(180deg, transparent 60%, rgba(4, 8, 10, .7)); } .shot .gh { transform: none; } }
+.thumbs { display: flex; gap: 8px; overflow-x: auto; padding: 2px; scrollbar-width: thin; }
+.thumb { flex: none; width: 96px; aspect-ratio: 16 / 9; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid transparent; background: var(--surface); cursor: pointer; opacity: .6; transition: opacity .2s, border-color .2s, transform .2s var(--ease); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.thumb:hover { opacity: 1; transform: translateY(-2px); }
+.thumb[aria-pressed="true"] { opacity: 1; border-color: var(--accent); }
+.dash-body { padding: 28px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.dash-body .tag { font-family: var(--mono); font-size: .7rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; }
+.dash-body .tag span { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); }
+.dash-body .tag span.live { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: var(--accent-soft); }
+.dash-body h3 { font-size: 1.45rem; letter-spacing: -.02em; }
+.dash-body > p { color: var(--muted); }
+.finds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.finds li { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: baseline; padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: .9rem; color: var(--fg-2); }
+.finds b { font-family: var(--display); font-weight: 700; font-size: 1.05rem; color: var(--accent); letter-spacing: -.02em; white-space: nowrap; min-width: 64px; }
+.dash-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.dash-links .btn { padding: 10px 16px; font-size: .88rem; }
+@media (max-width: 900px) {
+  .dash { grid-template-columns: 1fr; }
+  .dash-media, .dash:nth-child(even) .dash-media { order: 0; border-right: 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  .dash-body { padding: 22px; }
+  .thumb { width: 78px; }
+}
+
+/* ───── Timeline ───── */
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 12px; }
+.timeline::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: 26px; width: 2px; background: linear-gradient(var(--accent), var(--line) 40%); }
 .role-item { position: relative; padding-left: 44px; }
-.role-item::before { content: ""; position: absolute; left: 4px; top: 26px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line); transition: border-color .3s, background .3s; }
-.role-item.is-open::before { border-color: var(--accent); background: var(--accent); }
-.role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; transition: border-color .3s, box-shadow .3s; }
-.role-item.is-open .role-card { box-shadow: var(--shadow); }
+.role-item::before { content: ""; position: absolute; left: 4px; top: 24px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-2); transition: border-color .3s, background .3s, box-shadow .3s; }
+.role-item.is-open::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+.role-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; transition: border-color .3s, box-shadow .3s; }
+.role-item.is-open .role-card { box-shadow: var(--shadow); border-color: var(--line-2); }
 .role-head { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; align-items: center; padding: 18px 22px; background: none; border: 0; text-align: left; cursor: pointer; }
-.role-head .t { display: grid; gap: 2px; min-width: 0; }
-.role-head .org { color: var(--accent); font-weight: 600; font-size: .92rem; }
-.role-head .when { font-family: var(--mono); font-size: .8rem; color: var(--muted); display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.role-head .t { display: grid; gap: 3px; min-width: 0; }
+.role-head .org { color: var(--accent); font-weight: 600; font-size: .9rem; }
+.role-head .when { font-family: var(--mono); font-size: .78rem; color: var(--muted); display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.role-head .when .badge { padding: 2px 8px; border-radius: 6px; background: var(--sunk); border: 1px solid var(--line); }
 .role-head .chev { width: 12px; height: 12px; }
 .role-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .role-body { padding: 0 22px 20px; }
-.role-body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 16px; }
-.role-body li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; color: var(--muted); }
+.role-body ul { margin: 0; padding: 16px 0 0; list-style: none; display: grid; gap: 8px; border-top: 1px solid var(--line); }
+.role-body li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; color: var(--fg-2); }
 .role-body li::before { content: ""; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); margin-top: 10px; }
-@media (max-width: 560px) { .role-head { grid-template-columns: 1fr; } .role-item { padding-left: 34px; } .timeline::before { left: 7px; } .role-item::before { left: 0; } }
+.role-body .chips { margin-top: 14px; }
+@media (max-width: 560px) { .role-head { grid-template-columns: 1fr; } .role-item { padding-left: 32px; } .timeline::before { left: 7px; } .role-item::before { left: 0; } }
 
-/* Education */
-.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.edu-col { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 8px 24px; }
-.edu-col h3 { font-size: .8rem; font-family: var(--mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-block: 16px 6px; }
+/* ───── Education ───── */
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.edu-col { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 8px 24px 12px; }
+.edu-col > h3 { font-size: .74rem; font-family: var(--mono); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); padding-block: 18px 8px; }
 .row { display: grid; grid-template-columns: 1fr auto; gap: 14px; padding-block: 14px; border-top: 1px solid var(--line); }
-.row div { display: grid; min-width: 0; }
-.row strong { font-weight: 600; }
+.row div { display: grid; min-width: 0; gap: 2px; }
+.row strong { font-weight: 600; line-height: 1.4; }
 .row small { color: var(--muted); }
-.pill { font-family: var(--mono); font-size: .72rem; padding: 3px 9px; border-radius: 999px; background: var(--sunk); color: var(--muted); height: fit-content; white-space: nowrap; }
-.pill.now { background: var(--amber-soft); color: var(--amber); }
-.langs { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 20px; }
-.langs div { display: flex; gap: 10px; align-items: baseline; }
+.pill { font-family: var(--mono); font-size: .7rem; padding: 3px 9px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); color: var(--muted); height: fit-content; white-space: nowrap; }
+.pill.now { background: var(--amber-soft); border-color: color-mix(in srgb, var(--amber) 30%, transparent); color: var(--amber); }
+.pill.key { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 30%, transparent); color: var(--accent); }
+.show-more { width: 100%; margin-top: 4px; padding: 12px 0 6px; background: none; border: 0; border-top: 1px dashed var(--line-2); color: var(--accent); font-weight: 600; font-size: .86rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.show-more[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.langs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.langs div { display: flex; gap: 12px; align-items: center; padding: 12px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .meter { display: inline-flex; gap: 3px; }
-.meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--line); }
+.meter i { width: 14px; height: 6px; border-radius: 2px; background: var(--line-2); }
 .meter i.on { background: var(--accent); }
-@media (max-width: 760px) { .edu { grid-template-columns: 1fr; } .edu-col { padding: 4px 18px; } }
+@media (max-width: 760px) { .edu { grid-template-columns: 1fr; } .edu-col { padding: 4px 18px 10px; } }
 
-/* Contact */
-.contact { margin-block: 110px 0; background: var(--fg); color: var(--bg); border-radius: 24px; padding: clamp(28px, 6vw, 64px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; position: relative; overflow: hidden; }
-.contact canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; pointer-events: none; }
+/* ───── Contact ───── */
+.contact { margin-block: 120px 0; background: #040704; color: #ecf5e7; border-radius: 28px; padding: clamp(28px, 6vw, 64px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; position: relative; overflow: hidden; border: 1px solid rgba(124, 240, 61, .25); box-shadow: 0 0 80px -30px rgba(124, 240, 61, .45); }
+.contact::before { content: ""; position: absolute; width: 560px; height: 560px; left: -160px; bottom: -280px; background: radial-gradient(closest-side, rgba(124, 240, 61, .22), transparent); pointer-events: none; }
+.contact canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .45; pointer-events: none; }
 .contact > * { position: relative; }
-.contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); }
-.contact .eyebrow { color: var(--bg); opacity: .75; }
-.contact p { opacity: .75; max-width: 46ch; }
+.contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); color: #fff; }
+.contact .eyebrow { color: #9ff53f; }
+.contact p { color: #a9b9a3; max-width: 46ch; }
 .contact-copy { display: grid; gap: 18px; align-content: start; }
+.contact-copy .actions { margin-top: 8px; }
+.contact .btn { background: #fff; border-color: #fff; color: #040704; }
+.contact .btn:hover { background: #9ff53f; border-color: #9ff53f; }
+.contact .btn.out { background: transparent; color: #ecf5e7; border-color: rgba(255,255,255,.22); }
+.contact .btn.out:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.06); }
 .contact-list { display: grid; gap: 10px; align-content: start; }
-.c-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); border-radius: 12px; transition: border-color .2s, background .2s; }
-.c-row:hover { border-color: color-mix(in srgb, var(--bg) 55%, transparent); background: color-mix(in srgb, var(--bg) 6%, transparent); }
+.c-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; background: rgba(255,255,255,.03); transition: border-color .2s, background .2s; }
+.c-row:hover { border-color: rgba(255,255,255,.3); background: rgba(255,255,255,.06); }
+.c-row .c-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(124, 240, 61, .12); color: #9ff53f; }
+.c-row .c-ic svg { width: 18px; height: 18px; }
 .c-row div { display: grid; min-width: 0; }
-.c-row small { font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .6; }
-.c-row code, .c-row a { font-family: var(--mono); font-size: .95rem; color: var(--bg); overflow-wrap: anywhere; text-decoration: none; }
-.c-row code { user-select: all; }
-.copy { font: 500 .76rem var(--mono); padding: 6px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); background: transparent; color: var(--bg); cursor: pointer; transition: background .2s, color .2s; }
-.copy:hover { background: var(--bg); color: var(--fg); }
-.copy.done { background: var(--accent); border-color: var(--accent); color: var(--fg); }
+.c-row small { font-family: var(--mono); font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: #8a9a85; }
+.c-row code, .c-row a.val { font-family: var(--mono); font-size: .9rem; color: #ecf5e7; overflow-wrap: anywhere; text-decoration: none; }
+.c-row a.val:hover { color: #9ff53f; }
+.copy { font: 500 .74rem var(--mono); padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.22); background: transparent; color: #ecf5e7; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
+.copy:hover { background: #ecf5e7; color: #040704; }
+.copy.done { background: #9ff53f; border-color: #9ff53f; color: #040704; }
 @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
-footer.site { padding-block: 32px 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: .85rem; }
-.totop { color: var(--muted); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
-.totop:hover { color: var(--accent); }
+@media (max-width: 420px) { .c-row { grid-template-columns: 1fr auto; } .c-row .c-ic { display: none; } }
 
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; gap: 36px; padding-block: 36px 28px; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
-    @keyframes rise { from { opacity: .25; transform: translateY(32px); } to { opacity: 1; transform: none; } }
-  }
-}
+footer.site { padding-block: 36px 44px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--muted); font-size: .85rem; }
+footer.site nav { display: flex; gap: 6px; }
+footer.site nav a { color: var(--muted); }
+footer.site nav a:hover { color: var(--fg); }
+
+/* Aparición al hacer scroll (con escalonado por elemento) */
+.js .reveal { opacity: 0; translate: 0 32px; transition: opacity .9s var(--ease), translate .9s var(--ease), transform .35s var(--ease), box-shadow .35s, border-color .35s; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+.js .reveal.in-view { opacity: 1; translate: 0 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; translate: none; }
+  .float { opacity: 1; }
+}
+@media print {
+  header.site, .progress, .stack, .contact canvas, .more-btn, .show-more, .figure, .loader, .to-top { display: none !important; }
+  .js .reveal { opacity: 1; translate: none; }
+  .collapse { grid-template-rows: 1fr !important; }
+  body { background: #fff; color: #000; }
 }
 </style>
-
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="ld-inner">
+    <div class="ld-logo"><span class="ring"></span><img src="avatar.jpg" alt="" width="80" height="80"></div>
+    <div class="ld-name"><span>Juan Manuel Prieto</span></div>
+    <div class="ld-role">Systems Engineer · Automation</div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-pct" id="ld-pct">0%</div>
+  </div>
+</div>
+<a class="skip" href="#contenido"><span class="es">Saltar al contenido</span><span class="en">Skip to content</span></a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site" id="top">
   <div class="in bar">
-    <a class="brand" href="#inicio" aria-label="Inicio">
-      <img class="mono-badge avatar" src="avatar.jpg" alt="" width="38" height="38">
+    <a class="brand" href="#inicio" aria-label="Juan Manuel Prieto — inicio">
+      <img src="avatar.jpg" alt="" width="34" height="34">
       <span class="brand-text"><strong>Juan Manuel Prieto</strong><span class="es">Ingeniero de Sistemas</span><span class="en">Systems Engineer</span></span>
     </a>
     <nav class="main" aria-label="Principal">
-      <div class="dd nav-dd">
-        <button class="dd-btn" type="button" id="dd-work" aria-expanded="false" aria-haspopup="true"><span class="es">Trabajo</span><span class="en">Work</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <div class="menu" role="menu">
-          <a href="#especialidades" role="menuitem"><span><span class="es">Especialidades</span><span class="en">Expertise</span></span><small><span class="es">Automatización, soporte y proyectos</span><span class="en">Automation, support and projects</span></small></a>
-          <a href="#casos" role="menuitem"><span><span class="es">Casos destacados</span><span class="en">Featured work</span></span><small><span class="es">Retos, soluciones y resultados</span><span class="en">Challenges, solutions and results</span></small></a>
-        </div>
-      </div>
-      <div class="dd nav-dd">
-        <button class="dd-btn" type="button" id="dd-career" aria-expanded="false" aria-haspopup="true"><span class="es">Trayectoria</span><span class="en">Career</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <div class="menu" role="menu">
-          <a href="#experiencia" role="menuitem"><span><span class="es">Experiencia</span><span class="en">Experience</span></span><small>Inchcape · Compensar</small></a>
-          <a href="#formacion" role="menuitem"><span><span class="es">Formación y certificaciones</span><span class="en">Education &amp; certifications</span></span><small><span class="es">Ingeniería, Big Data, ITIL, AWS</span><span class="en">Engineering, Big Data, ITIL, AWS</span></small></a>
-        </div>
-      </div>
-      <div class="dd">
-        <button class="dd-btn" type="button" id="dd-lang" aria-expanded="false" aria-haspopup="true" aria-label="Idioma / Language"><span id="lang-current">ES</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
-        <div class="menu right" role="menu">
-          <button type="button" role="menuitemradio" data-set="es" aria-checked="true"><b>ES</b><span>Español</span></button>
-          <button type="button" role="menuitemradio" data-set="en" aria-checked="false"><b>EN</b><span>English</span></button>
-        </div>
-      </div>
-      <a class="cta" href="#contacto"><span class="es">Contactar</span><span class="en">Contact</span></a>
-      <button class="dd-btn burger" type="button" id="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú"><span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <a class="navlink" href="#especialidades"><span class="es">Especialidades</span><span class="en">Expertise</span></a>
+      <a class="navlink" href="#casos"><span class="es">Casos</span><span class="en">Work</span></a>
+      <a class="navlink" href="#dashboards">Dashboards</a>
+      <a class="navlink" href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a>
+      <a class="navlink" href="#formacion"><span class="es">Formación</span><span class="en">Education</span></a>
     </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Idioma / Language">
+        <button type="button" data-set="es" aria-pressed="true">ES</button>
+        <button type="button" data-set="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn theme-btn" type="button" id="theme" aria-label="Cambiar tema / Toggle theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="cta" href="#contacto"><span class="es">Contactar</span><span class="en">Contact</span></a>
+      <button class="icon-btn burger" type="button" id="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menú"><span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
+    </div>
   </div>
   <div class="mobile-menu" id="mobile-menu">
     <div><nav class="in" aria-label="Móvil">
       <a href="#especialidades"><span class="es">Especialidades</span><span class="en">Expertise</span></a>
       <a href="#casos"><span class="es">Casos destacados</span><span class="en">Featured work</span></a>
+      <a href="#dashboards">Dashboards</a>
       <a href="#experiencia"><span class="es">Experiencia</span><span class="en">Experience</span></a>
       <a href="#formacion"><span class="es">Formación</span><span class="en">Education</span></a>
-      <a href="#contacto"><span class="es">Contactar →</span><span class="en">Contact →</span></a>
+      <a href="#contacto"><span class="es">Contactar</span><span class="en">Contact</span><span>→</span></a>
     </nav></div>
   </div>
 </header>
 
 <main id="inicio">
-  <div class="in">
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="idrow">
-          <div class="portrait"><img src="foto.jpg" alt="Juan Manuel Prieto Munevar" width="576" height="720"></div>
-          <div class="stack">
-            <span class="status fade" style="--d:0"><span class="dot"></span><span class="es">Disponible para nuevos retos · Bogotá o remoto</span><span class="en">Open to new roles · Bogotá or remote</span></span>
-            <span class="langs-mini fade" style="--d:1"><span class="es">Español nativo · Inglés B2</span><span class="en">Spanish native · English B2</span></span>
+  <div class="hero-wrap" id="contenido">
+    <div class="in">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="status fade" style="--d:0"><span class="dot" aria-hidden="true"></span><span class="es">Disponible para nuevos retos · Bogotá o remoto</span><span class="en">Open to new roles · Bogotá or remote</span></span>
+          <h1 class="name"><span class="line"><span>Juan Manuel</span></span><span class="line"><span>Prieto Munevar</span></span></h1>
+          <p class="typed fade" style="--d:1"><span class="es">Ingeniero de Sistemas · </span><span class="en">Systems Engineer · </span><span class="typer" id="typer" data-es="Automatización con Python|Power Platform y Power BI|Soporte de aplicaciones SAP y M365|Gestión técnica de proyectos TI" data-en="Python automation|Power Platform &amp; Power BI|SAP &amp; M365 application support|Technical IT project management">Automatización con Python</span><span class="caret" aria-hidden="true"></span></p>
+          <p class="lead fade es" style="--d:2">Convierto descargas y reportes manuales en <strong>flujos automáticos con Python y Power Platform</strong>, doy <strong>soporte global</strong> a aplicaciones empresariales y pongo en marcha tecnología sin detener la operación.</p>
+          <p class="lead fade en" style="--d:2">I turn manual downloads and reports into <strong>automated flows with Python and Power Platform</strong>, provide <strong>global support</strong> for enterprise applications, and roll out technology without stopping operations.</p>
+          <div class="actions fade" style="--d:3">
+            <a class="btn primary" href="#dashboards"><span class="es">Ver proyectos</span><span class="en">See my projects</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+            <a class="btn" href="#contacto"><span class="es">Contactar</span><span class="en">Get in touch</span></a>
+            <a class="btn icon-only" href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+            <a class="btn icon-only" href="https://github.com/Juanmpr" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+          </div>
+          <div class="trust fade" style="--d:4"><small><span class="es">Experiencia en</span><span class="en">Experience at</span></small><b>Inchcape</b><i></i><b>Compensar</b></div>
+        </div>
+
+        <div class="hero-visual" id="hero-visual">
+          <div class="avatar-wrap" id="avatar">
+            <span class="orbit" aria-hidden="true"></span>
+            <div class="photo"><img src="perfil.jpg" alt="Ilustración de Juan Manuel Prieto Munevar trabajando con Python, Power BI y Power Platform" width="800" height="800" fetchpriority="high"></div>
+            <div class="float f1" style="--k:0"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>~95%</b><small><span class="es">menos tiempo en reportes</span><span class="en">less time on reports</span></small></span></div>
+            <div class="float f2" style="--k:1"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span><b>3</b><small><span class="es">dashboards publicados</span><span class="en">published dashboards</span></small></span></div>
+            <div class="float f3" style="--k:2"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>ES · EN</b><small><span class="es">nativo · B2</span><span class="en">native · B2</span></small></span></div>
+            <div class="float f4" style="--k:3"><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>4+</b><small><span class="es">años en TI</span><span class="en">years in IT</span></small></span></div>
           </div>
         </div>
-        <h1 class="name"><span class="line"><span>Juan Manuel</span></span><span class="line"><span>Prieto Múnevar</span></span></h1>
-        <p class="role fade" style="--d:2"><b>Systems Engineer</b> · Automation · Application Support · IT Projects</p>
-        <p class="lead fade es" style="--d:3">Convierto descargas y reportes manuales en <strong>flujos automáticos con Python y Power Platform</strong>, doy <strong>soporte global</strong> a aplicaciones empresariales, y pongo en marcha tecnología sin detener la operación.</p>
-        <p class="lead fade en" style="--d:3">I turn manual downloads and reports into <strong>automated flows with Python and Power Platform</strong>, provide <strong>global support</strong> for enterprise applications, and roll out technology without stopping operations.</p>
-        <div class="actions fade" style="--d:4">
-          <a class="btn primary" href="#casos"><span class="es">Ver casos</span><span class="en">See my work</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-          <a class="btn" href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener">LinkedIn<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
-        </div>
-      </div>
+      </section>
+    </div>
+  </div>
 
-      <figure class="figure fade" style="--d:3; margin:0">
-        <div class="fig-head">
-          <span class="eyebrow"><span class="es">Así funcionan mis automatizaciones</span><span class="en">How my automations work</span></span>
-          <span class="live"><span class="dot"></span><span class="es">diario / semanal</span><span class="en">daily / weekly</span></span>
-        </div>
-        <svg viewBox="0 0 380 250" role="img" aria-label="SAP, Xpert B y ManageEngine envían datos a scripts de Python y Playwright, que generan tableros de Power BI y reportes">
-          <path id="w1" class="wire" d="M112 40 C 140 40, 140 125, 158 125"/>
-          <path id="w2" class="wire" d="M112 125 L 158 125"/>
-          <path id="w3" class="wire" d="M112 210 C 140 210, 140 125, 158 125"/>
-          <path id="w4" class="wire" d="M258 125 C 280 125, 276 78, 290 78"/>
-          <path id="w5" class="wire" d="M258 125 C 280 125, 276 172, 290 172"/>
-          <use href="#w1" class="wire flow"/><use href="#w2" class="wire flow"/><use href="#w3" class="wire flow"/><use href="#w4" class="wire flow"/><use href="#w5" class="wire flow"/>
-          <g class="node"><rect x="8" y="20" width="104" height="40" rx="8"/><text x="20" y="38">SAP</text><text class="sub" x="20" y="51">transacciones</text></g>
-          <g class="node"><rect x="8" y="105" width="104" height="40" rx="8"/><text x="20" y="123">Xpert B</text><text class="sub" x="20" y="136">reportes</text></g>
-          <g class="node"><rect x="8" y="190" width="104" height="40" rx="8"/><text x="20" y="208">ManageEngine</text><text class="sub" x="20" y="221">Zoho</text></g>
-          <g class="node core"><rect x="158" y="96" width="100" height="58" rx="10"/><text x="170" y="118">Python</text><text x="170" y="132">Playwright</text><text class="sub" x="170" y="145">Power Automate</text></g>
-          <g class="node out"><rect x="290" y="58" width="82" height="40" rx="8"/><text x="300" y="76">Power BI</text><text class="sub" x="300" y="89">KPIs</text></g>
-          <g class="node out"><rect x="290" y="152" width="82" height="40" rx="8"/><text x="300" y="170">Reportes</text><text class="sub" x="300" y="183">auditoría</text></g>
-          <circle class="packet" r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
-          <circle class="packet" r="3.5"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
-          <circle class="packet" r="3.5"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
-          <circle class="packet out" r="3.5"><animateMotion dur="1.8s" begin=".4s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
-          <circle class="packet out" r="3.5"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
-        </svg>
-        <div class="fig-foot">
-          <div class="old"><b>4 – 5 h</b><small><span class="es">antes, a mano</span><span class="en">before, by hand</span></small></div>
-          <svg class="arrow-long" viewBox="0 0 48 12" aria-hidden="true"><path d="M0 6h44M39 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <div class="new"><b>~15 min</b><small><span class="es">ahora, automático</span><span class="en">now, automated</span></small></div>
-        </div>
-      </figure>
-    </section>
-
+  <div class="in">
     <div class="kpis reveal" id="kpis">
-      <div class="kpi"><b data-count="95" data-prefix="~" data-suffix=" %">~95 %</b><span class="es">menos tiempo en reportes</span><span class="en">less time on reports</span></div>
+      <div class="kpi"><b data-count="95" data-prefix="~" data-suffix="%">~95%</b><span class="es">menos tiempo en reportes</span><span class="en">less time on reports</span></div>
       <div class="kpi"><b data-count="10" data-suffix="+">10+</b><span class="es">automatizaciones en producción</span><span class="en">automations in production</span></div>
       <div class="kpi"><b data-count="350" data-suffix="+">350+</b><span class="es">usuarios de Power Apps</span><span class="en">Power Apps users</span></div>
       <div class="kpi"><b data-count="300" data-prefix="~">~300</b><span class="es">equipos configurados en el DDC</span><span class="en">machines set up at the DDC</span></div>
+    </div>
+
+    <div class="stack reveal" aria-label="Stack tecnológico">
+      <span class="label"><span class="es">Herramientas con las que trabajo a diario</span><span class="en">Tools I use every day</span></span>
+      <div class="marquee"><div class="marquee-track">
+        <span>Python</span><span>Pandas</span><span>Playwright</span><span>Power Automate</span><span>Power Apps</span><span>Power BI · DAX</span><span>SQL</span><span>SAP</span><span>Salesforce</span><span>Microsoft 365</span><span>SharePoint Online</span><span>Entra ID</span><span>PingID</span><span>Endpoint Central</span><span>ITIL 4</span><span>Scrum</span><span>AWS</span>
+        <span aria-hidden="true">Python</span><span aria-hidden="true">Pandas</span><span aria-hidden="true">Playwright</span><span aria-hidden="true">Power Automate</span><span aria-hidden="true">Power Apps</span><span aria-hidden="true">Power BI · DAX</span><span aria-hidden="true">SQL</span><span aria-hidden="true">SAP</span><span aria-hidden="true">Salesforce</span><span aria-hidden="true">Microsoft 365</span><span aria-hidden="true">SharePoint Online</span><span aria-hidden="true">Entra ID</span><span aria-hidden="true">PingID</span><span aria-hidden="true">Endpoint Central</span><span aria-hidden="true">ITIL 4</span><span aria-hidden="true">Scrum</span><span aria-hidden="true">AWS</span>
+      </div></div>
     </div>
 
     <!-- Especialidades -->
@@ -429,9 +631,9 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
       </div>
       <div class="tabs reveal">
         <div class="tablist" role="tablist" aria-label="Especialidades">
-          <button class="tab" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="true"><strong><span class="es">Automatización y BI</span><span class="en">Automation &amp; BI</span></strong><small>Python · Power Platform · Power BI</small></button>
-          <button class="tab" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1"><strong><span class="es">Soporte de aplicaciones</span><span class="en">Application support</span></strong><small>SAP · M365 · IAM · ITIL</small></button>
-          <button class="tab" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1"><strong><span class="es">Gestión técnica de proyectos</span><span class="en">Technical project management</span></strong><small>UAT · KPIs · Scrum · Lean</small></button>
+          <button class="tab" role="tab" id="tab-auto" aria-controls="panel-auto" aria-selected="true"><span class="num">01</span><strong><span class="es">Automatización y BI</span><span class="en">Automation &amp; BI</span></strong><small>Python · Power Platform · Power BI</small></button>
+          <button class="tab" role="tab" id="tab-support" aria-controls="panel-support" aria-selected="false" tabindex="-1"><span class="num">02</span><strong><span class="es">Soporte de aplicaciones</span><span class="en">Application support</span></strong><small>SAP · M365 · IAM · ITIL</small></button>
+          <button class="tab" role="tab" id="tab-pm" aria-controls="panel-pm" aria-selected="false" tabindex="-1"><span class="num">03</span><strong><span class="es">Gestión técnica de proyectos</span><span class="en">Technical project management</span></strong><small>UAT · KPIs · Scrum · Lean</small></button>
         </div>
 
         <div class="panel" role="tabpanel" id="panel-auto" aria-labelledby="tab-auto">
@@ -444,6 +646,36 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
           <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">OpenPyXL</span><span class="chip">Playwright</span><span class="chip">Power Automate</span><span class="chip">Power Apps</span><span class="chip">Power BI · DAX</span><span class="chip">SQL</span><span class="chip">ETL</span></div>
           <ul class="applied es"><li>Más de 10 flujos que extraen datos de SAP, Xpert B y ManageEngine.</li><li>Dos apps en Power Apps: reserva de parqueadero y registro de reuniones.</li><li>Tableros de KPIs de Order to Cash a nivel global.</li></ul>
           <ul class="applied en"><li>10+ flows pulling data from SAP, Xpert B and ManageEngine.</li><li>Two Power Apps: parking booking and meeting log.</li><li>Global Order to Cash KPI dashboards.</li></ul>
+          <figure class="figure" style="margin:0">
+            <div class="fig-head">
+              <span class="eyebrow"><span class="es">Mis automatizaciones</span><span class="en">My automations</span></span>
+              <span class="live"><span class="dot" aria-hidden="true"></span><span class="es">diario / semanal</span><span class="en">daily / weekly</span></span>
+            </div>
+            <svg viewBox="0 0 380 250" role="img" aria-label="SAP, Xpert B y ManageEngine envían datos a scripts de Python y Playwright, que generan tableros de Power BI y reportes">
+              <path id="w1" class="wire" d="M112 40 C 140 40, 140 125, 158 125"/>
+              <path id="w2" class="wire" d="M112 125 L 158 125"/>
+              <path id="w3" class="wire" d="M112 210 C 140 210, 140 125, 158 125"/>
+              <path id="w4" class="wire" d="M258 125 C 280 125, 276 78, 290 78"/>
+              <path id="w5" class="wire" d="M258 125 C 280 125, 276 172, 290 172"/>
+              <use href="#w1" class="wire flow"/><use href="#w2" class="wire flow"/><use href="#w3" class="wire flow"/><use href="#w4" class="wire flow"/><use href="#w5" class="wire flow"/>
+              <g class="node"><rect x="8" y="20" width="104" height="40" rx="8"/><text x="20" y="38">SAP</text><text class="sub" x="20" y="51">transacciones</text></g>
+              <g class="node"><rect x="8" y="105" width="104" height="40" rx="8"/><text x="20" y="123">Xpert B</text><text class="sub" x="20" y="136">reportes</text></g>
+              <g class="node"><rect x="8" y="190" width="104" height="40" rx="8"/><text x="20" y="208">ManageEngine</text><text class="sub" x="20" y="221">Zoho</text></g>
+              <g class="node core"><rect x="158" y="96" width="100" height="58" rx="10"/><text x="170" y="118">Python</text><text x="170" y="132">Playwright</text><text class="sub" x="170" y="145">Power Automate</text></g>
+              <g class="node out"><rect x="290" y="58" width="82" height="40" rx="8"/><text x="300" y="76">Power BI</text><text class="sub" x="300" y="89">KPIs</text></g>
+              <g class="node out"><rect x="290" y="152" width="82" height="40" rx="8"/><text x="300" y="170">Reportes</text><text class="sub" x="300" y="183">auditoría</text></g>
+              <circle class="packet" r="3.5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle>
+              <circle class="packet" r="3.5"><animateMotion dur="2.4s" begin=".8s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle>
+              <circle class="packet" r="3.5"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle>
+              <circle class="packet out" r="3.5"><animateMotion dur="1.8s" begin=".4s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle>
+              <circle class="packet out" r="3.5"><animateMotion dur="1.8s" begin="1.3s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle>
+            </svg>
+            <div class="fig-foot">
+              <div class="old"><b>4 – 5 h</b><small><span class="es">antes, a mano</span><span class="en">before, by hand</span></small></div>
+              <svg class="arrow-long" viewBox="0 0 48 12" aria-hidden="true"><path d="M0 6h44M39 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+              <div class="new"><b>~15 min</b><small><span class="es">ahora, automático</span><span class="en">now, automated</span></small></div>
+            </div>
+          </figure>
         </div>
         <div class="panel" role="tabpanel" id="panel-support" aria-labelledby="tab-support" hidden>
           <div class="panel-top">
@@ -483,9 +715,9 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
             <span class="tag">Inchcape GBS · 2025–2026</span>
             <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <g fill="none" stroke="var(--line)" stroke-width="1"><path d="M0 50H400M0 100H400M100 0V150M200 0V150M300 0V150"/></g>
-              <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)"><text x="40" y="70">SAP</text><text x="40" y="95">Xpert B</text><text x="40" y="120">ManageEngine</text></g>
+              <g font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)"><text x="40" y="70">SAP</text><text x="40" y="95">Xpert B</text><text x="40" y="120">ManageEngine</text></g>
               <path d="M140 66 C 200 66, 200 92, 250 92 M140 91 L250 92 M140 116 C 200 116, 200 92, 250 92" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 5" class="wire flow" style="opacity:.8"/>
-              <rect x="250" y="74" width="110" height="36" rx="8" fill="var(--accent)"/><text x="266" y="97" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--bg)">report.xlsx ✓</text>
+              <rect x="250" y="74" width="110" height="36" rx="8" fill="var(--accent)"/><text x="266" y="97" font-family="JetBrains Mono, monospace" font-size="12" fill="var(--bg)">report.xlsx ✓</text>
             </svg>
           </div>
           <div class="case-body">
@@ -514,14 +746,14 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
             <span class="tag">Inchcape DDC · 2024–2025</span>
             <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
               <defs><g id="ws">
-                <rect x="0" y="0" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--line)"/><rect x="9" y="19" width="8" height="3" fill="var(--line)"/>
+                <rect x="0" y="0" width="26" height="18" rx="3" fill="var(--surface)" stroke="var(--line-2)"/><rect x="9" y="19" width="8" height="3" fill="var(--line-2)"/>
               </g></defs>
               <g>
                 <use href="#ws" x="40" y="40"/><use href="#ws" x="80" y="40"/><use href="#ws" x="120" y="40"/><use href="#ws" x="160" y="40"/><use href="#ws" x="200" y="40"/><use href="#ws" x="240" y="40"/><use href="#ws" x="280" y="40"/><use href="#ws" x="320" y="40"/>
                 <use href="#ws" x="40" y="80"/><use href="#ws" x="80" y="80"/><use href="#ws" x="120" y="80"/><use href="#ws" x="160" y="80"/><use href="#ws" x="200" y="80"/><use href="#ws" x="240" y="80"/><use href="#ws" x="280" y="80"/><use href="#ws" x="320" y="80"/>
               </g>
               <g fill="var(--accent)"><circle cx="62" cy="44" r="4"/><circle cx="102" cy="44" r="4"/><circle cx="142" cy="44" r="4"/><circle cx="182" cy="44" r="4"/><circle cx="222" cy="44" r="4"/><circle cx="262" cy="44" r="4"/><circle cx="62" cy="84" r="4"/><circle cx="102" cy="84" r="4"/><circle cx="142" cy="84" r="4"/><circle cx="182" cy="84" r="4"/></g>
-              <rect x="40" y="122" width="306" height="6" rx="3" fill="var(--line)"/><rect x="40" y="122" width="306" height="6" rx="3" fill="var(--accent)" class="bar-fill"/>
+              <rect x="40" y="122" width="306" height="6" rx="3" fill="var(--line)"/><rect x="40" y="122" width="306" height="6" rx="3" fill="var(--accent)"/>
             </svg>
           </div>
           <div class="case-body">
@@ -530,6 +762,7 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
             <p class="en">Machines, identity and endpoint management for the new center, plus hardware quotes, fixed asset management and taking part in tender discussions.</p>
             <div class="case-metrics">
               <div><b>~300</b><span class="es">equipos configurados</span><span class="en">machines set up</span></div>
+              <div><b>0</b><span class="es">tiempo de inactividad</span><span class="en">downtime</span></div>
             </div>
           </div>
           <div class="more">
@@ -549,11 +782,11 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
           <div class="case-art">
             <span class="tag">Inchcape GBS · 2025–2026</span>
             <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-              <rect x="70" y="18" width="92" height="128" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="70" y="18" width="92" height="128" rx="14" fill="var(--surface)" stroke="var(--line-2)"/>
               <rect x="82" y="34" width="68" height="10" rx="3" fill="var(--accent)"/>
               <g fill="var(--line)"><rect x="82" y="54" width="20" height="20" rx="3"/><rect x="106" y="54" width="20" height="20" rx="3"/><rect x="130" y="54" width="20" height="20" rx="3"/><rect x="82" y="78" width="20" height="20" rx="3"/><rect x="130" y="78" width="20" height="20" rx="3"/><rect x="82" y="102" width="20" height="20" rx="3"/><rect x="106" y="102" width="20" height="20" rx="3"/></g>
               <rect x="106" y="78" width="20" height="20" rx="3" fill="var(--accent)"/>
-              <rect x="210" y="30" width="150" height="112" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="210" y="30" width="150" height="112" rx="14" fill="var(--surface)" stroke="var(--line-2)"/>
               <rect x="224" y="46" width="70" height="8" rx="3" fill="var(--amber)"/>
               <g fill="var(--line)"><rect x="224" y="66" width="122" height="6" rx="3"/><rect x="224" y="82" width="100" height="6" rx="3"/><rect x="224" y="98" width="112" height="6" rx="3"/><rect x="224" y="114" width="86" height="6" rx="3"/></g>
             </svg>
@@ -610,6 +843,109 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
       </div>
     </section>
 
+    <!-- Dashboards -->
+    <section class="block" id="dashboards">
+      <div class="sec-head reveal">
+        <div><span class="eyebrow"><span class="es">Dashboards</span><span class="en">Dashboards</span></span><h2><span class="es">Datos que cuentan una historia.</span><span class="en">Data that tells a story.</span></h2></div>
+        <p class="es">Proyectos de portafolio con datos sintéticos y hallazgos reales que encontrar. Haz clic en una imagen para ver el repositorio en GitHub, o usa las miniaturas para recorrer las páginas.</p>
+        <p class="en">Portfolio projects built on synthetic data with real findings to uncover. Click an image to open the GitHub repository, or use the thumbnails to browse the pages.</p>
+      </div>
+      <div class="dashes">
+
+        <!-- NovaLog -->
+        <article class="dash reveal">
+          <div class="dash-media">
+            <a class="shot" href="https://github.com/Juanmpr/novalog-dashboard-logistica" target="_blank" rel="noopener" aria-label="NovaLog: ver repositorio en GitHub">
+              <img src="img/dashboards/novalog-01-resumen.jpg" alt="NovaLog: resumen ejecutivo con KPIs y alertas" width="1438" height="802" loading="lazy" decoding="async">
+              <span class="overlay"><span class="cap"><span class="es">Resumen ejecutivo</span><span class="en">Executive summary</span></span><span class="gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></span></span>
+            </a>
+            <div class="thumbs" role="group" aria-label="Páginas de NovaLog">
+              <button class="thumb" type="button" aria-pressed="true" data-src="img/dashboards/novalog-01-resumen.jpg" data-es="Resumen ejecutivo" data-en="Executive summary"><img src="img/dashboards/thumbs/novalog-01-resumen.jpg" alt="NovaLog: resumen ejecutivo con KPIs y alertas" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/novalog-02-paises.jpg" data-es="Impacto por país" data-en="Impact by country"><img src="img/dashboards/thumbs/novalog-02-paises.jpg" alt="NovaLog: mapa de LATAM e impacto por país" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/novalog-03-transportistas.jpg" data-es="Transportistas" data-en="Carriers"><img src="img/dashboards/thumbs/novalog-03-transportistas.jpg" alt="NovaLog: scorecard de transportistas" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/novalog-04-almacenes.jpg" data-es="Almacenes y operaciones" data-en="Warehouses &amp; operations"><img src="img/dashboards/thumbs/novalog-04-almacenes.jpg" alt="NovaLog: utilización de almacenes y retrasos" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/novalog-05-sostenibilidad.jpg" data-es="Sostenibilidad" data-en="Sustainability"><img src="img/dashboards/thumbs/novalog-05-sostenibilidad.jpg" alt="NovaLog: emisiones de CO₂ y simulador" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="dash-body">
+            <div class="tag"><span>Power BI</span><span><span class="es">5 páginas</span><span class="en">5 pages</span></span><span><span class="es">Logística</span><span class="en">Logistics</span></span></div>
+            <h3><span class="es">NovaLog · Logística LATAM</span><span class="en">NovaLog · LATAM logistics</span></h3>
+            <p class="es">Red de distribución en 14 países con 25.177 envíos. Más de 80 medidas DAX, mapa de LATAM y sparklines hechos con SVG desde DAX, y un simulador "¿y si?" de emisiones.</p>
+            <p class="en">A distribution network across 14 countries with 25,177 shipments. 80+ DAX measures, a LATAM map and sparklines built as SVG from DAX, and a what-if emissions simulator.</p>
+            <ul class="finds">
+              <li><b>109%</b><span class="es">de capacidad en el CD Lima, lo que hunde el OTIF de Perú</span><span class="en">capacity at the Lima DC, dragging down Peru's OTIF</span></li>
+              <li><b>91→56%</b><span class="es">puntualidad de un transportista clave en el T4 2025</span><span class="en">on-time rate of a key carrier in Q4 2025</span></li>
+              <li><b>~22%</b><span class="es">menos CO₂ moviendo el 30% de la carga aérea a marítima</span><span class="en">less CO₂ by moving 30% of air freight to sea</span></li>
+            </ul>
+            <div class="chips"><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">PBIP · TMDL</span><span class="chip">SVG</span><span class="chip">PowerShell</span></div>
+            <div class="dash-links">
+              <a class="btn primary" href="https://github.com/Juanmpr/novalog-dashboard-logistica" target="_blank" rel="noopener"><span class="es">Repositorio</span><span class="en">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Lumira -->
+        <article class="dash reveal">
+          <div class="dash-media">
+            <a class="shot" href="https://github.com/Juanmpr/lumira-people-analytics" target="_blank" rel="noopener" aria-label="Lumira: ver repositorio en GitHub">
+              <img src="img/dashboards/lumira-01-resumen.jpg" alt="Lumira: resumen de personas con flujo de talento" width="1193" height="671" loading="lazy" decoding="async">
+              <span class="overlay"><span class="cap"><span class="es">Resumen de personas</span><span class="en">People overview</span></span><span class="gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></span></span>
+            </a>
+            <div class="thumbs" role="group" aria-label="Páginas de Lumira">
+              <button class="thumb" type="button" aria-pressed="true" data-src="img/dashboards/lumira-01-resumen.jpg" data-es="Resumen de personas" data-en="People overview"><img src="img/dashboards/thumbs/lumira-01-resumen.jpg" alt="Lumira: resumen de personas con flujo de talento" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/lumira-02-diversidad.jpg" data-es="Diversidad e inclusión" data-en="Diversity &amp; inclusion"><img src="img/dashboards/thumbs/lumira-02-diversidad.jpg" alt="Lumira: diversidad e inclusión" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/lumira-03-equidad.jpg" data-es="Equidad salarial" data-en="Pay equity"><img src="img/dashboards/thumbs/lumira-03-equidad.jpg" alt="Lumira: equidad salarial" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/lumira-04-rotacion.jpg" data-es="Rotación y retención" data-en="Turnover &amp; retention"><img src="img/dashboards/thumbs/lumira-04-rotacion.jpg" alt="Lumira: rotación y retención" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/lumira-05-desarrollo.jpg" data-es="Clima y desarrollo" data-en="Engagement &amp; growth"><img src="img/dashboards/thumbs/lumira-05-desarrollo.jpg" alt="Lumira: clima y desarrollo" loading="lazy"></button>
+              <button class="thumb" type="button" aria-pressed="false" data-src="img/dashboards/lumira-06-resumen_claro.jpg" data-es="Tema claro" data-en="Light theme"><img src="img/dashboards/thumbs/lumira-06-resumen_claro.jpg" alt="Lumira: resumen en tema claro" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="dash-body">
+            <div class="tag"><span>Power BI</span><span><span class="es">5 páginas · 2 temas</span><span class="en">5 pages · 2 themes</span></span><span>People Analytics</span></div>
+            <h3>Lumira · People Analytics</h3>
+            <p class="es">1.653 personas en 9 países de LATAM con historia de 2023 a 2025. Cerca de 100 medidas DAX, tarjetas KPI en SVG, tema claro/oscuro con un botón y panel de filtros con marcadores.</p>
+            <p class="en">1,653 people across 9 LATAM countries, 2023–2025. About 100 DAX measures, SVG KPI cards, a one-click light/dark theme and a bookmark-driven filter panel.</p>
+            <ul class="finds">
+              <li><b>19% → 1,7%</b><span class="es">brecha salarial bruta frente a la brecha a igual puesto</span><span class="en">raw pay gap versus the same-role gap</span></li>
+              <li><b>29 → 38</b><span class="es">evolución del eNPS con rotación voluntaria estable</span><span class="en">eNPS growth with stable voluntary turnover</span></li>
+              <li><b>27%</b><span class="es">del personal está por debajo de su banda salarial</span><span class="en">of staff are below their salary band</span></li>
+            </ul>
+            <div class="chips"><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">PBIP · TMDL</span><span class="chip">SVG</span><span class="chip"><span class="es">Marcadores</span><span class="en">Bookmarks</span></span></div>
+            <div class="dash-links">
+              <a class="btn primary" href="https://github.com/Juanmpr/lumira-people-analytics" target="_blank" rel="noopener"><span class="es">Repositorio</span><span class="en">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ITAM -->
+        <article class="dash reveal">
+          <div class="dash-media">
+            <a class="shot" href="https://github.com/Juanmpr/itam-dashboard" target="_blank" rel="noopener" aria-label="ITAM: ver repositorio en GitHub">
+              <img src="img/dashboards/itam-01-resumen.jpg" alt="ITAM: resumen ejecutivo del inventario de tecnología" width="1440" height="810" loading="lazy" decoding="async">
+              <span class="overlay"><span class="cap"><span class="es">Resumen ejecutivo · Streamlit</span><span class="en">Executive summary · Streamlit</span></span><span class="gh"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg><span class="es">Ver en GitHub</span><span class="en">View on GitHub</span></span></span>
+            </a>
+          </div>
+          <div class="dash-body">
+            <div class="tag"><span>Power BI</span><span>Python · Streamlit</span><span class="live"><span class="es">● App en vivo</span><span class="en">● Live app</span></span></div>
+            <h3><span class="es">Inventario de Tecnología (ITAM)</span><span class="en">IT Asset Management (ITAM)</span></h3>
+            <p class="es">Dashboard ejecutivo para decidir qué equipos renovar, dónde falla el soporte y cuánto ahorrar en licencias. El mismo caso resuelto en Power BI (+40 medidas DAX) y en una app web con Python.</p>
+            <p class="en">An executive dashboard to decide which devices to replace, where support breaks down and how much to save on licenses. The same case solved in Power BI (40+ DAX measures) and as a Python web app.</p>
+            <ul class="finds">
+              <li><b>~148 k€</b><span class="es">de ahorro anual (15%) ajustando licencias infrautilizadas</span><span class="en">yearly savings (15%) by right-sizing unused licenses</span></li>
+              <li><b>72%</b><span class="es">del parque operativo está fuera de garantía</span><span class="en">of active devices are out of warranty</span></li>
+              <li><b>635</b><span class="es">equipos superaron su vida útil (688 k€ de reposición)</span><span class="en">devices past end of life (€688k to replace)</span></li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">Plotly</span><span class="chip">Streamlit</span><span class="chip">DAX</span><span class="chip">PowerShell</span></div>
+            <div class="dash-links">
+              <a class="btn primary" href="https://github.com/Juanmpr/itam-dashboard" target="_blank" rel="noopener"><span class="es">Repositorio</span><span class="en">Repository</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+              <a class="btn" href="https://itam-juanprieto.streamlit.app" target="_blank" rel="noopener"><span class="es">Ver app en vivo</span><span class="en">Open live app</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
     <!-- Experiencia -->
     <section class="block" id="experiencia">
       <div class="sec-head reveal">
@@ -622,11 +958,12 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
           <div class="role-card">
             <button class="role-head" type="button" aria-expanded="true" aria-controls="r1" id="rh1">
               <span class="t"><h3>Performance &amp; Measurement Analyst · Application Support SME</h3><span class="org">Inchcape Global Business Services</span></span>
-              <span class="when"><span class="es">jul 2025 – oct 2026</span><span class="en">Jul 2025 – Oct 2026</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="when"><span class="badge"><span class="es">jul 2025 – oct 2026</span><span class="en">Jul 2025 – Oct 2026</span></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
             </button>
             <div class="collapse open" id="r1"><div><div class="role-body">
               <ul class="es"><li>Más de 10 automatizaciones con Python, Playwright y Power Automate para descargar datos de SAP, Xpert B y ManageEngine.</li><li>Soporte Tier 2/3 en inglés a equipos a nivel global.</li><li>Power Apps para 350+ usuarios y tableros en Power BI.</li><li>Runbooks, FAQs y SOPs bilingües.</li></ul>
               <ul class="en"><li>Built 10+ automations with Python, Playwright and Power Automate to pull data from SAP, Xpert B and ManageEngine.</li><li>Tier 2/3 support in English for teams at a global level.</li><li>Power Apps for 350+ users and Power BI dashboards.</li><li>Bilingual runbooks, FAQs and SOPs.</li></ul>
+              <div class="chips"><span class="chip">Python</span><span class="chip">Playwright</span><span class="chip">Power Platform</span><span class="chip">SAP</span><span class="chip">Power BI</span></div>
             </div></div></div>
           </div>
         </li>
@@ -634,11 +971,12 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
           <div class="role-card">
             <button class="role-head" type="button" aria-expanded="false" aria-controls="r2" id="rh2">
               <span class="t"><h3>Technical Support Consultant L2</h3><span class="org">Inchcape Digital Delivery Center</span></span>
-              <span class="when"><span class="es">nov 2024 – jul 2025</span><span class="en">Nov 2024 – Jul 2025</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="when"><span class="badge"><span class="es">nov 2024 – jul 2025</span><span class="en">Nov 2024 – Jul 2025</span></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
             </button>
             <div class="collapse" id="r2"><div><div class="role-body">
               <ul class="es"><li>Puesta en marcha de Inchcape Global Business Services sin tiempo de inactividad, con cerca de 300 equipos configurados.</li><li>Despliegue de PingID, Microsoft Authenticator y Endpoint Central.</li><li>Cotización de equipos, gestión de activos fijos y participación en mesas de diálogo para licitaciones.</li><li>Soporte de VoIP y talleres técnicos en español e inglés.</li></ul>
               <ul class="en"><li>Stood up Inchcape Global Business Services with zero downtime and about 300 machines set up.</li><li>Rolled out PingID, Microsoft Authenticator and Endpoint Central.</li><li>Hardware quotes, fixed asset management and participation in tender discussions.</li><li>Supported VoIP and ran technical workshops in Spanish and English.</li></ul>
+              <div class="chips"><span class="chip">PingID</span><span class="chip">Endpoint Central</span><span class="chip">Entra ID</span><span class="chip">VoIP</span></div>
             </div></div></div>
           </div>
         </li>
@@ -646,11 +984,12 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
           <div class="role-card">
             <button class="role-head" type="button" aria-expanded="false" aria-controls="r3" id="rh3">
               <span class="t"><h3><span class="es">Asistente de Soporte al Usuario y Aplicaciones</span><span class="en">User Support &amp; Applications Assistant</span></h3><span class="org">Fundación Universitaria Compensar</span></span>
-              <span class="when"><span class="es">mar 2023 – nov 2024</span><span class="en">Mar 2023 – Nov 2024</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="when"><span class="badge"><span class="es">mar 2023 – nov 2024</span><span class="en">Mar 2023 – Nov 2024</span></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
             </button>
             <div class="collapse" id="r3"><div><div class="role-body">
               <ul class="es"><li>Soporte nivel 2 bajo ITIL y seguimiento de SLAs.</li><li>Administración del tenant de Microsoft 365, licencias y SharePoint Online.</li><li>Soporte del ERP Seven Ophelia con consultas SQL.</li></ul>
               <ul class="en"><li>Tier 2 support under ITIL with SLA tracking.</li><li>Managed the Microsoft 365 tenant, licenses and SharePoint Online.</li><li>Supported the Seven Ophelia ERP using SQL queries.</li></ul>
+              <div class="chips"><span class="chip">Microsoft 365</span><span class="chip">SharePoint</span><span class="chip">SQL</span><span class="chip">ITIL</span></div>
             </div></div></div>
           </div>
         </li>
@@ -658,7 +997,7 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
           <div class="role-card">
             <button class="role-head" type="button" aria-expanded="false" aria-controls="r4" id="rh4">
               <span class="t"><h3><span class="es">Pasante de TI</span><span class="en">IT Support Intern</span></h3><span class="org">Fundación Universitaria Compensar</span></span>
-              <span class="when"><span class="es">ago 2022 – feb 2023</span><span class="en">Aug 2022 – Feb 2023</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="when"><span class="badge"><span class="es">ago 2022 – feb 2023</span><span class="en">Aug 2022 – Feb 2023</span></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span>
             </button>
             <div class="collapse" id="r4"><div><div class="role-body">
               <ul class="es"><li>Soporte nivel 1, mantenimiento de hardware y guías de autoservicio.</li></ul>
@@ -686,16 +1025,19 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
         </div>
         <div class="edu-col reveal">
           <h3><span class="es">Certificaciones</span><span class="en">Certifications</span></h3>
-          <div class="row"><div><strong><span class="es">Curso de Estadística y Probabilidad</span><span class="en">Statistics &amp; Probability</span></strong><small>Platzi</small></div><span class="pill"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span></div>
-          <div class="row"><div><strong><span class="es">Curso de Gemini</span><span class="en">Gemini Course</span></strong><small><span class="es">Platzi · Inteligencia artificial</span><span class="en">Platzi · Artificial intelligence</span></small></div><span class="pill"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span></div>
-          <div class="row"><div><strong><span class="es">Ruta de Diversidad e Inclusión</span><span class="en">Diversity &amp; Inclusion Path</span></strong><small>Platzi</small></div><span class="pill"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span></div>
-          <div class="row"><div><strong><span class="es">Curso de Pensamiento Lógico</span><span class="en">Logical Thinking</span></strong><small>Platzi</small></div><span class="pill"><span class="es">ago 2026</span><span class="en">Aug 2026</span></span></div>
-          <div class="row"><div><strong>Mastering Microsoft 365 SharePoint Online: Essential Guide</strong><small>Udemy</small></div><span class="pill"><span class="es">jun 2025</span><span class="en">Jun 2025</span></span></div>
+          <div class="row"><div><strong>AWS Academy Graduate – AWS Academy Cloud Foundations</strong><small>Amazon Web Services (AWS)</small></div><span class="pill key"><span class="es">nov 2024</span><span class="en">Nov 2024</span></span></div>
+          <div class="row"><div><strong>Introduction to Service Management with ITIL 4</strong><small>Udemy</small></div><span class="pill key"><span class="es">mar 2025</span><span class="en">Mar 2025</span></span></div>
+          <div class="row"><div><strong>Lean Six Sigma Yellow Belt</strong><small><span class="es">Udemy · vigente hasta feb 2030</span><span class="en">Udemy · valid until Feb 2030</span></small></div><span class="pill key"><span class="es">feb 2025</span><span class="en">Feb 2025</span></span></div>
           <div class="row"><div><strong>Agile Crash Course: Agile Project Management; Agile Delivery</strong><small>Udemy</small></div><span class="pill"><span class="es">may 2025</span><span class="en">May 2025</span></span></div>
-          <div class="row"><div><strong><span class="es">Gestión de Datos con Excel</span><span class="en">Data Management with Excel</span></strong><small><span class="es">Cámara de Comercio y Capacitación Internacional CAMCOP</span><span class="en">CAMCOP International Chamber of Commerce &amp; Training</span></small></div><span class="pill"><span class="es">may 2025</span><span class="en">May 2025</span></span></div>
-          <div class="row"><div><strong>Introduction to Service Management with ITIL 4</strong><small>Udemy</small></div><span class="pill"><span class="es">mar 2025</span><span class="en">Mar 2025</span></span></div>
-          <div class="row"><div><strong>Lean Six Sigma Yellow Belt</strong><small><span class="es">Udemy · vigente hasta feb 2030</span><span class="en">Udemy · valid until Feb 2030</span></small></div><span class="pill"><span class="es">feb 2025</span><span class="en">Feb 2025</span></span></div>
-          <div class="row"><div><strong>AWS Academy Graduate – AWS Academy Cloud Foundations</strong><small>Amazon Web Services (AWS)</small></div><span class="pill"><span class="es">nov 2024</span><span class="en">Nov 2024</span></span></div>
+          <div class="row"><div><strong>Mastering Microsoft 365 SharePoint Online: Essential Guide</strong><small>Udemy</small></div><span class="pill"><span class="es">jun 2025</span><span class="en">Jun 2025</span></span></div>
+          <div class="collapse" id="more-certs"><div>
+            <div class="row"><div><strong><span class="es">Gestión de Datos con Excel</span><span class="en">Data Management with Excel</span></strong><small><span class="es">Cámara de Comercio y Capacitación Internacional CAMCOP</span><span class="en">CAMCOP International Chamber of Commerce &amp; Training</span></small></div><span class="pill"><span class="es">may 2025</span><span class="en">May 2025</span></span></div>
+            <div class="row"><div><strong><span class="es">Curso de Estadística y Probabilidad</span><span class="en">Statistics &amp; Probability</span></strong><small>Platzi</small></div><span class="pill"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span></div>
+            <div class="row"><div><strong><span class="es">Curso de Gemini</span><span class="en">Gemini Course</span></strong><small><span class="es">Platzi · Inteligencia artificial</span><span class="en">Platzi · Artificial intelligence</span></small></div><span class="pill"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span></div>
+            <div class="row"><div><strong><span class="es">Curso de Pensamiento Lógico</span><span class="en">Logical Thinking</span></strong><small>Platzi</small></div><span class="pill"><span class="es">ago 2026</span><span class="en">Aug 2026</span></span></div>
+            <div class="row"><div><strong><span class="es">Ruta de Diversidad e Inclusión</span><span class="en">Diversity &amp; Inclusion Path</span></strong><small>Platzi</small></div><span class="pill"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span></div>
+          </div></div>
+          <button class="show-more" type="button" aria-expanded="false" aria-controls="more-certs" id="certs-btn"><span class="es lbl-more">Ver 5 más</span><span class="en lbl-more">Show 5 more</span><span class="es lbl-less" hidden>Ver menos</span><span class="en lbl-less" hidden>Show less</span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
         </div>
       </div>
       <div class="langs reveal">
@@ -712,57 +1054,71 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
         <h2><span class="es">¿Tienes un proceso que automatizar?</span><span class="en">Got a process to automate?</span></h2>
         <p class="es">Busco roles en automatización, soporte de aplicaciones o gestión técnica de proyectos TI, presenciales en Bogotá o remotos.</p>
         <p class="en">I'm looking for roles in automation, application support or technical IT project management, on-site in Bogotá or remote.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:manulito484@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="es">Escríbeme</span><span class="en">Email me</span></a>
+          <a class="btn out" href="https://wa.me/573028330716" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
       </div>
       <div class="contact-list">
-        <div class="c-row"><div><small><span class="es">Correo</span><span class="en">Email</span></small><code id="c-email">manulito484@gmail.com</code></div><button class="copy" type="button" data-target="c-email"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
-        <div class="c-row"><div><small><span class="es">Teléfono · WhatsApp</span><span class="en">Phone · WhatsApp</span></small><code id="c-phone">+57 302 833 0716</code></div><button class="copy" type="button" data-target="c-phone"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
-        <div class="c-row"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener">in/juan-manuel-prieto-ba92a2248</a></div><a class="copy" href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener"><span class="es">Abrir ↗</span><span class="en">Open ↗</span></a></div>
+        <div class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><small><span class="es">Correo</span><span class="en">Email</span></small><code id="c-email">manulito484@gmail.com</code></div><button class="copy" type="button" data-target="c-email"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
+        <div class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><div><small><span class="es">Teléfono · WhatsApp</span><span class="en">Phone · WhatsApp</span></small><code id="c-phone">+57 302 833 0716</code></div><button class="copy" type="button" data-target="c-phone"><span class="es">Copiar</span><span class="en">Copy</span></button></div>
+        <div class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><div><small>LinkedIn</small><a class="val" href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener">in/juan-manuel-prieto</a></div><a class="copy" href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener"><span class="es">Abrir ↗</span><span class="en">Open ↗</span></a></div>
+        <div class="c-row"><span class="c-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><div><small>GitHub</small><a class="val" href="https://github.com/Juanmpr" target="_blank" rel="noopener">github.com/Juanmpr</a></div><a class="copy" href="https://github.com/Juanmpr" target="_blank" rel="noopener"><span class="es">Abrir ↗</span><span class="en">Open ↗</span></a></div>
       </div>
     </section>
   </div>
 
   <footer class="in site">
-    <span>© 2026 Juan Manuel Prieto Múnevar · Bogotá, Colombia</span>
-    <a class="totop" href="#inicio"><span class="es">Volver arriba ↑</span><span class="en">Back to top ↑</span></a>
+    <span>© <span id="year">2026</span> Juan Manuel Prieto Munevar · Bogotá, Colombia</span>
+    <nav aria-label="Redes">
+      <a href="https://www.linkedin.com/in/juan-manuel-prieto-ba92a2248/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/Juanmpr" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="#inicio"><span class="es">Volver arriba ↑</span><span class="en">Back to top ↑</span></a>
+    </nav>
   </footer>
 </main>
+<a class="to-top" id="to-top" href="#inicio" aria-label="Volver arriba / Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
 <script>
 (function () {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // Pantalla de carga: ~1,6 s (o lo que tarde la página, con un máximo de 2,6 s)
+  const readyFns = [];
+  const onReady = fn => root.classList.contains('ready') ? fn() : readyFns.push(fn);
+  (function loader() {
+    const pct = document.getElementById('ld-pct');
+    const MIN = reduce ? 400 : 1600, MAX = 2600, t0 = performance.now();
+    let loaded = document.readyState === 'complete';
+    addEventListener('load', () => { loaded = true; });
+    (function tick(now) {
+      const el = now - t0;
+      if (pct) pct.textContent = Math.min(100, Math.round(el / MIN * 100)) + '%';
+      if ((el >= MIN && loaded) || el >= MAX) { root.classList.add('ready'); readyFns.splice(0).forEach(f => f()); return; }
+      requestAnimationFrame(tick);
+    })(t0);
+  })();
 
   // Idioma
   function setLang(l) {
     root.dataset.lang = l;
     root.lang = l;
-    document.getElementById('lang-current').textContent = l.toUpperCase();
-    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.set === l)));
-    try { localStorage.setItem('jmp-lang', l); } catch (e) {}
+    document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.set === l)));
+    store.set('jmp-lang', l);
   }
-  let saved = null;
-  try { saved = localStorage.getItem('jmp-lang'); } catch (e) {}
-  setLang(saved === 'en' ? 'en' : 'es');
-  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.set); closeAll(); }));
+  setLang(store.get('jmp-lang') === 'en' ? 'en' : 'es');
+  document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.set)));
 
-  // Menús desplegables
-  const dds = [...document.querySelectorAll('.dd')];
-  function closeAll(except) {
-    dds.forEach(d => { if (d !== except) { d.classList.remove('open'); d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); } });
-  }
-  dds.forEach(d => {
-    const btn = d.querySelector('.dd-btn');
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const open = !d.classList.contains('open');
-      closeAll(d);
-      d.classList.toggle('open', open);
-      btn.setAttribute('aria-expanded', String(open));
-    });
-    d.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => closeAll()));
+  // Tema claro / oscuro
+  const sysDark = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : sysDark.matches;
+  document.getElementById('theme').addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    store.set('jmp-theme', next);
   });
-  document.addEventListener('click', () => closeAll());
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); toggleMobile(false); } });
 
   // Menú móvil
   const burger = document.getElementById('burger');
@@ -772,19 +1128,31 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
     mm.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
   }
-  burger.addEventListener('click', e => { e.stopPropagation(); toggleMobile(); });
+  burger.addEventListener('click', () => toggleMobile());
   mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMobile(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMobile(false); });
 
-  // Barra de progreso, cabecera y enlace activo
+  // Barra de progreso y cabecera
   const header = document.querySelector('header.site');
   const progress = document.getElementById('progress');
   function onScroll() {
-    const h = document.documentElement.scrollHeight - innerHeight;
+    const h = root.scrollHeight - innerHeight;
     progress.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
     header.classList.toggle('scrolled', scrollY > 8);
   }
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  // Enlace activo según la sección visible
+  const links = [...document.querySelectorAll('nav.main .navlink')];
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['especialidades', 'casos', 'dashboards', 'experiencia', 'formacion', 'contacto'].forEach(id => spy.observe(document.getElementById(id)));
+  }
 
   // Pestañas
   const tabs = [...document.querySelectorAll('[role="tab"]')];
@@ -807,15 +1175,34 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
     });
   });
 
-  // Acordeones (casos y experiencia)
-  document.querySelectorAll('.more-btn, .role-head').forEach(btn => {
+  // Acordeones (casos, experiencia, certificaciones)
+  document.querySelectorAll('.more-btn, .role-head, .show-more').forEach(btn => {
     btn.addEventListener('click', () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
       btn.setAttribute('aria-expanded', String(open));
       document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('open', open);
       const item = btn.closest('.role-item');
       if (item) item.classList.toggle('is-open', open);
+      btn.querySelectorAll('.lbl-more').forEach(s => s.hidden = open);
+      btn.querySelectorAll('.lbl-less').forEach(s => s.hidden = !open);
     });
+  });
+
+  // Galerías de dashboards: las miniaturas cambian la vista previa; la imagen grande abre el repositorio
+  document.querySelectorAll('.dash').forEach(card => {
+    const main = card.querySelector('.shot img');
+    const capEs = card.querySelector('.shot .cap .es');
+    const capEn = card.querySelector('.shot .cap .en');
+    const thumbs = [...card.querySelectorAll('.thumb')];
+    thumbs.forEach(t => t.addEventListener('click', () => {
+      if (t.getAttribute('aria-pressed') === 'true') return;
+      thumbs.forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+      const img = new Image();
+      img.src = t.dataset.src;
+      main.classList.add('swap');
+      const apply = () => { main.src = t.dataset.src; main.alt = t.querySelector('img').alt; capEs.textContent = t.dataset.es; capEn.textContent = t.dataset.en; main.classList.remove('swap'); };
+      img.decode ? img.decode().then(apply, apply) : (img.onload = apply);
+    }));
   });
 
   // Contadores
@@ -833,7 +1220,7 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
   }
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { runCounters(); io.disconnect(); } }, { threshold: .4 });
-    io.observe(document.getElementById('kpis'));
+    onReady(() => io.observe(document.getElementById('kpis')));
   }
 
   // Copiar
@@ -848,10 +1235,71 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
     });
   });
 
-  // Red de nodos en el bloque de contacto
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Aparición escalonada al hacer scroll
+  const reveals = [...document.querySelectorAll('.reveal')];
+  reveals.forEach(el => {
+    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
+    el.style.setProperty('--i', Math.min(sibs.indexOf(el), 5));
+  });
+  if ('IntersectionObserver' in window && !reduce) {
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    onReady(() => reveals.forEach(el => rio.observe(el)));
+  } else {
+    reveals.forEach(el => el.classList.add('in-view'));
+  }
+
+  // Texto que se escribe solo en el hero
+  const typer = document.getElementById('typer');
+  if (typer && !reduce) {
+    let lang = null, words = [], w = 0, c = 0, del = false;
+    const step = () => {
+      const l = root.dataset.lang === 'en' ? 'en' : 'es';
+      if (l !== lang) { lang = l; words = typer.dataset[l].split('|'); w = 0; c = 0; del = false; }
+      const word = words[w];
+      c += del ? -1 : 1;
+      typer.textContent = word.slice(0, c);
+      let wait = del ? 35 : 65;
+      if (!del && c >= word.length) { del = true; wait = 1800; }
+      else if (del && c <= 0) { del = false; w = (w + 1) % words.length; wait = 300; }
+      setTimeout(step, wait);
+    };
+    typer.textContent = '';
+    onReady(() => setTimeout(step, 900));
+  } else if (typer) {
+    typer.textContent = typer.dataset[root.dataset.lang === 'en' ? 'en' : 'es'].split('|')[0];
+  }
+
+  // Brillo que sigue al cursor en las tarjetas
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) {
+    document.querySelectorAll('.kpi, .case, .dash, .panel, .role-card, .edu-col').forEach(el => {
+      el.classList.add('spot');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+    // Inclinación 3D del retrato
+    const hv = document.getElementById('hero-visual'), av = document.getElementById('avatar');
+    hv.addEventListener('pointermove', e => {
+      const r = hv.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      av.style.transform = 'rotateY(' + (x * 12) + 'deg) rotateX(' + (-y * 12) + 'deg)';
+    });
+    hv.addEventListener('pointerleave', () => { av.style.transform = ''; });
+  }
+
+  // Botón flotante "volver arriba"
+  const toTop = document.getElementById('to-top');
+  addEventListener('scroll', () => toTop.classList.toggle('show', scrollY > innerHeight * 1.2), { passive: true });
+
+  // Red de nodos en el bloque de contacto (solo se anima cuando está visible)
   const cv = document.getElementById('net');
   const ctx = cv.getContext('2d');
-  let pts = [], W = 0, H = 0, raf = 0;
+  let pts = [], W = 0, H = 0, raf = 0, visible = false;
   function size() {
     const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -859,7 +1307,7 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
     pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }));
   }
   function draw() {
-    const col = getComputedStyle(root).getPropertyValue('--accent').trim() || '#45c2b1';
+    const col = '#7cf03d';
     ctx.clearRect(0, 0, W, H);
     pts.forEach(p => { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; });
     ctx.strokeStyle = col; ctx.fillStyle = col;
@@ -871,9 +1319,14 @@ footer.site { padding-block: 32px 40px; display: flex; justify-content: space-be
       ctx.globalAlpha = .7; ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, 1.6, 0, 7); ctx.fill();
     }
     ctx.globalAlpha = 1;
-    if (!reduce) raf = requestAnimationFrame(draw);
+    if (!reduce && visible) raf = requestAnimationFrame(draw);
   }
   size(); draw();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; cancelAnimationFrame(raf); if (visible) draw(); }).observe(cv);
+  }
   addEventListener('resize', () => { cancelAnimationFrame(raf); size(); draw(); });
 })();
 </script>
+</body>
+</html>
